@@ -140,17 +140,16 @@ var Board = (function () {
     if (st.winner) return map;
     st.players.forEach(function (y) {
       if (y.score <= 0) return;
-      var best = null;
+      var threats = [];
       st.players.forEach(function (x) {
         var gap = y.score - x.score;
         if (x === y || x.score <= 0 || gap <= 0 || gap > DANGER_RANGE) return;
-        if (!best || gap < best.gap) best = { gap: gap, by: x.name };
+        threats.push({ gap: gap, by: x.name });
       });
-      if (best) {
-        best.level = best.gap <= 200 ? 3 : best.gap <= 500 ? 2 : 1;
-        best.loss = stealLoss(y);
-        map[y.id] = best;
-      }
+      if (!threats.length) return;
+      threats.sort(function (a, b) { return a.gap - b.gap; });
+      var gap = threats[0].gap;
+      map[y.id] = { threats: threats, gap: gap, by: threats[0].by, level: gap <= 200 ? 3 : gap <= 500 ? 2 : 1, loss: stealLoss(y) };
     });
     return map;
   }
@@ -162,8 +161,11 @@ var Board = (function () {
       var d = map[p.id];
       if (d) {
         c.el.setAttribute('data-danger', d.level);
-        c.danger.textContent = '⚠ ' + d.by + ' est à ' + fmt(d.gap) + ' derrière\nTu perdrais ' + fmt(d.loss) + ' points';
-        c.danger.title = 'Si ' + d.by + ' t’égale, tu retombes à ' + fmt(playerById(p.id).score - d.loss);
+        var who = d.threats.length === 1
+          ? '⚠ ' + d.by + ' est à ' + fmt(d.gap) + ' derrière'
+          : '⚠ ' + d.threats.map(function (t) { return t.by + ' à ' + fmt(t.gap); }).join(' · ') + ' derrière';
+        c.danger.textContent = who + '\nTu perdrais ' + fmt(d.loss) + ' points';
+        c.danger.title = 'Si ' + d.threats.map(function (t) { return t.by; }).join(' ou ') + ' t’égale, tu retombes à ' + fmt(p.score - d.loss);
       } else {
         c.el.removeAttribute('data-danger');
         c.danger.textContent = '';
