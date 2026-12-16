@@ -1,0 +1,16 @@
+{
+  "name": "10 000 — Compteur de scores",
+  "short_name": "10 000",
+  "description": "Compteur de scores animé et sonore pour le jeu de dés « 10 000 ».",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#003049",
+  "theme_color": "#003049",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
