@@ -80,7 +80,6 @@ var Board = (function () {
     c.shown = v;
     c.num.textContent = fmt(v);
     c.bar.style.transform = 'scaleX(' + Math.min(1, v / TARGET) + ')';
-    c.el.classList.toggle('closed', v === 0);
     c.el.classList.toggle('tense', v >= 9000 && v < TARGET);
     c.el.classList.toggle('won', v === TARGET);
   }
@@ -194,6 +193,7 @@ var Board = (function () {
     state.players.forEach(function (p) {
       var c = cards[p.id];
       c.name.textContent = p.name;
+      c.el.classList.toggle('closed', !Game.hasOpened(p));
       renderHistory(p, c, animate);
       pose(c, animate);
     });
@@ -435,7 +435,7 @@ var Board = (function () {
     var f = freeValue();
     if (state.winner) return { text: 'Partie terminée', tone: '' };
     if (f && f % Game.STEP) return { text: '⚠ Les scores vont par pas de ' + Game.STEP, tone: 'warn' };
-    if (t > 0 && p.score === 0 && t < Game.OPEN_MIN) return { text: '🔒 Encore ' + fmt(Game.OPEN_MIN - t) + ' pour ouvrir', tone: 'warn' };
+    if (t > 0 && !Game.hasOpened(p) && t < Game.OPEN_MIN) return { text: '🔒 Encore ' + fmt(Game.OPEN_MIN - t) + ' pour ouvrir', tone: 'warn' };
     if (t > 0 && p.score + t > TARGET) return { text: '💥 Trop haut : ' + fmt(p.score + t), tone: 'danger' };
     if (t > 0 && p.score + t === TARGET) return { text: '🏆 10 000 pile !', tone: 'good' };
     if (t > 0) {
@@ -443,7 +443,7 @@ var Board = (function () {
       if (victim.length) return { text: '⚡ Rétrograde ' + victim.map(function (v) { return v.name + ' de ' + fmt(stealLoss(v)); }).join(' & '), tone: 'steal' };
       return { text: '', tone: '' };
     }
-    if (p.score === 0) return { text: '🔒 500 mini en un tour pour ouvrir', tone: 'info' };
+    if (!Game.hasOpened(p)) return { text: '🔒 500 mini en un tour pour ouvrir', tone: 'info' };
     return { text: 'Choisis un score ou saisis-le', tone: 'info' };
   }
 

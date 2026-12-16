@@ -67,6 +67,11 @@
     return -1;
   }
 
+  /* Un joueur « ouvert » le reste, même rétrogradé à 0 : on le déduit de son historique (donc l'annulation le restaure). */
+  function hasOpened(player) {
+    return player.history.some(function (e) { return e.kind === 'score'; });
+  }
+
   function lastLiveScoreEntry(player) {
     for (var i = player.history.length - 1; i >= 0; i--) {
       var e = player.history[i];
@@ -97,7 +102,7 @@
     var after = before;
     if (!force && points === 0) {
       kind = 'zero';
-    } else if (!force && before === 0 && points < OPEN_MIN) {
+    } else if (!force && !hasOpened(p) && points < OPEN_MIN) {
       kind = 'open-fail';
     } else if (before + points > TARGET) {
       kind = 'bust';
@@ -187,7 +192,7 @@
     TARGET: TARGET, OPEN_MIN: OPEN_MIN, STEP: STEP,
     MIN_PLAYERS: MIN_PLAYERS, MAX_PLAYERS: MAX_PLAYERS, NAME_MAX: NAME_MAX,
     validateNames: validateNames, nameKey: nameKey, create: create, rematch: rematch,
-    play: play, undo: undo, setActive: setActive, ranking: ranking, indexOf: indexOf
+    play: play, undo: undo, setActive: setActive, ranking: ranking, indexOf: indexOf, hasOpened: hasOpened
   };
 
   root.Game = Game;

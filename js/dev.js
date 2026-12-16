@@ -34,7 +34,7 @@ var Dev = (function () {
         prepare(function (st) {
           var a = st.active;
           var v = (a + 1) % st.players.length;
-          if (st.players[a].score === 0) st = forceTo(st, a, 500);
+          if (!Game.hasOpened(st.players[a])) st = forceTo(st, a, 500);
           var T = Math.max(st.players[a].score, st.players[v].score) + 500;
           return forceTo(st, v, T);
         });

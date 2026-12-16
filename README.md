@@ -47,7 +47,7 @@ Le son WebAudio est coupé si le commutateur « silencieux » de l'iPhone est ac
 ## Règles implémentées
 
 - **Ouverture** : le premier score d'un joueur doit être d'au moins 500 en un seul tour, sinon le tour compte 0 (message + son d'erreur).
-  Un joueur ramené à 0 par une rétrogradation doit de nouveau « ouvrir ».
+  Une fois ouvert, un joueur le reste : s'il est ramené à 0 par une rétrogradation, il peut remarquer n'importe quel score (l'annulation du coup d'ouverture lui retire l'ouverture).
 - **Égalité / rétrogradation** : si un joueur arrive exactement au total d'un autre joueur (hors 0), l'autre redescend à son total d'avant son dernier tour marqué
   (historique par joueur ; le tour annulé apparaît barré). Un seul niveau à la fois : si la victime retombe sur le total d'un troisième joueur, rien ne se passe de plus.
   Si plusieurs joueurs sont à égalité exacte avec le total atteint, ils sont tous rétrogradés. L'annulation d'un coup annule aussi ses rétrogradations.
