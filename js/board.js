@@ -4,6 +4,10 @@ var Board = (function () {
 
   var SHORTCUTS = [100, 200, 300, 400, 500, 600, 1000, 1700, 1800, 2000];
   var DANGER_RANGE = 1000;
+  var TARGET_RANGE = 2000;
+  var targets = [];
+  var tipEl = null;
+  var tipFor = null;
 
   /* Moqueries selon le nombre de mains vides d'affilée (2, 3, 4, 5 et plus). */
   var ZILCH_MESSAGES = {
@@ -51,7 +55,8 @@ var Board = (function () {
         '<span class="card-idx" aria-hidden="true"></span>' +
         '<span class="card-turn" aria-hidden="true">À toi !</span>' +
         '<div class="card-top">' +
-        '<div class="card-id"><h3 class="card-name"></h3><span class="badge-closed">Pas encore ouvert</span><span class="badge-danger"></span></div>' +
+        '<div class="card-id"><h3 class="card-name"></h3><div class="badges"><span class="badge-closed">Pas encore ouvert</span>' +
+        '<span class="badge-target" role="button" tabindex="0"></span><span class="badge-danger" role="button" tabindex="0"></span></div></div>' +
         '<div class="card-score"><span class="score-num">0</span></div>' +
         '</div>' +
         '<div class="bar" aria-hidden="true"><i class="bar-fill"></i></div>' +
@@ -63,11 +68,18 @@ var Board = (function () {
         name: el.querySelector('.card-name'),
         hist: el.querySelector('.hist'),
         danger: el.querySelector('.badge-danger'),
+        target: el.querySelector('.badge-target'),
         index: el.querySelector('.card-idx')
       };
       c.name.textContent = p.name;
       c.index.setAttribute('data-n', String(i + 1).padStart(2, '0'));
       el.addEventListener('click', function () { chooseActive(i); });
+      [c.danger, c.target].forEach(function (b) {
+        b.addEventListener('click', function (e) { e.stopPropagation(); showTip(b); });
+        b.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); showTip(b); }
+        });
+      });
       el.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chooseActive(i); }
       });
@@ -154,24 +166,87 @@ var Board = (function () {
     return map;
   }
 
+  /* Joueurs que le joueur actif peut rétrograder en un tour : écart à combler et points perdus par la cible. */
+  function targetsFor(st) {
+    var out = [];
+    if (st.winner) return out;
+    var a = st.players[st.active];
+    var opened = Game.hasOpened(a);
+    st.players.forEach(function (v) {
+      var gap = v.score - a.score;
+      if (v === a || v.score <= 0 || gap <= 0 || gap > TARGET_RANGE || v.score >= TARGET) return;
+      if (!opened && gap < Game.OPEN_MIN) return;
+      var loss = stealLoss(v);
+      out.push({ id: v.id, name: v.name, gap: gap, loss: loss, to: v.score - loss });
+    });
+    return out.sort(function (x, y) { return x.gap - y.gap; });
+  }
+
+  function namesShort(list) {
+    return list.length > 3 ? list.slice(0, 2).join(', ') + ' +' + (list.length - 2) : list.join(', ');
+  }
+
   function syncDanger() {
+    hideTip();
     var map = dangerMap(state);
+    targets = targetsFor(state);
+    var active = state.players[state.active];
     state.players.forEach(function (p) {
       var c = cards[p.id];
       var d = map[p.id];
       if (d) {
         c.el.setAttribute('data-danger', d.level);
-        var who = d.threats.length === 1
-          ? '⚠ ' + d.by + ' est à ' + fmt(d.gap) + ' derrière'
-          : '⚠ ' + d.threats.map(function (t) { return t.by + ' à ' + fmt(t.gap); }).join(' · ') + ' derrière';
-        c.danger.textContent = who + '\nTu perdrais ' + fmt(d.loss) + ' points';
-        c.danger.title = 'Si ' + d.threats.map(function (t) { return t.by; }).join(' ou ') + ' t’égale, tu retombes à ' + fmt(p.score - d.loss);
+        c.danger.textContent = '⚠ ' + namesShort(d.threats.map(function (x) { return x.by; }));
+        c.danger.setAttribute('data-tip',
+          d.threats.map(function (x) { return x.by + ' doit faire ' + fmt(x.gap); }).join(', ') +
+          ' pour t’égaler. Tu redescendrais de ' + fmt(d.loss) + ' points, à ' + fmt(p.score - d.loss) + '.');
+        c.danger.setAttribute('aria-label', c.danger.getAttribute('data-tip'));
       } else {
         c.el.removeAttribute('data-danger');
         c.danger.textContent = '';
+        c.danger.removeAttribute('data-tip');
+      }
+      if (p === active && targets.length) {
+        c.el.setAttribute('data-target', '1');
+        var shown = targets.slice(0, 3).map(function (t) { return t.name + ' ' + fmt(t.gap); }).join(' · ');
+        c.target.textContent = '🎯 ' + shown + (targets.length > 3 ? ' +' + (targets.length - 3) : '');
+        c.target.setAttribute('data-tip', targets.map(function (t) {
+          return t.name + ' : fais exactement ' + fmt(t.gap) + ', retour à ' + fmt(t.to) + ' (perte de ' + fmt(t.loss) + ' points).';
+        }).join('\n'));
+        c.target.setAttribute('aria-label', c.target.getAttribute('data-tip'));
+      } else {
+        c.el.removeAttribute('data-target');
+        c.target.textContent = '';
+        c.target.removeAttribute('data-tip');
       }
     });
     return map;
+  }
+
+  /* ---------- Bulle d'explication (danger / cible) ---------- */
+
+  function hideTip() {
+    if (!tipEl || tipEl.hidden) return;
+    tipEl.hidden = true;
+    tipFor = null;
+  }
+
+  function showTip(badge) {
+    if (tipFor === badge) { hideTip(); return; }
+    var text = badge.getAttribute('data-tip');
+    if (!text) return;
+    Sound.pop();
+    tipEl.textContent = text;
+    tipEl.hidden = false;
+    tipFor = badge;
+    var r = badge.getBoundingClientRect();
+    var w = tipEl.offsetWidth;
+    var h = tipEl.offsetHeight;
+    var top = r.bottom + 8;
+    if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 8);
+    tipEl.style.left = Math.max(10, Math.min(r.left, window.innerWidth - w - 10)) + 'px';
+    tipEl.style.top = top + 'px';
+    if (!FX.isReduced()) gsap.fromTo(tipEl, { scale: 0.85, opacity: 0, y: -6 }, { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: 'back.out(2.5)', clearProps: 'transform,opacity' });
   }
 
   /* Alerte quand un joueur vient de se faire rattraper de près. */
@@ -629,6 +704,10 @@ var Board = (function () {
   function init(callbacks) {
     cb = callbacks || {};
     els.root = $('screen-board');
+    tipEl = $('tip');
+    document.addEventListener('click', hideTip);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
+    window.addEventListener('resize', hideTip);
     els.players = $('players');
     els.entry = $('entry');
     els.turnName = $('turn-name');

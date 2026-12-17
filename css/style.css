@@ -671,14 +671,24 @@ button { -webkit-appearance: none; appearance: none; color: inherit; }
 
 /* ---------- Danger : un adversaire approche ---------- */
 
-.badge-danger {
-  display: none; padding: 3px 9px; border-radius: 12px; max-width: 100%;
+.badges { display: flex; flex-wrap: wrap; gap: 5px; max-width: 100%; }
+.badges .badge-closed { margin: 0; }
+.badge-danger, .badge-target {
+  position: relative; display: none; padding: 3px 9px; border-radius: 12px; max-width: 100%; cursor: pointer;
   background: var(--sunflower-gold); color: var(--deep-space-blue);
-  font-weight: 700; font-size: 11px; letter-spacing: 0.02em; line-height: 1.25; white-space: pre-line;
+  font-weight: 700; font-size: 11px; letter-spacing: 0.02em; line-height: 1.25;
 }
+.badge-danger::after, .badge-target::after { content: ''; position: absolute; inset: -10px -4px; }
+.card[data-target] .badge-target { display: inline-block; background: var(--deep-space-blue); color: var(--sunflower-gold); }
 .card[data-danger] .badge-danger { display: inline-block; }
 .card[data-danger="2"] .badge-danger { background: var(--vivid-tangerine); }
 .card[data-danger="3"] .badge-danger { background: var(--flag-red); color: var(--vanilla-custard); animation: nudge 0.7s infinite; }
+.tip {
+  position: fixed; z-index: 660; width: max-content; max-width: min(280px, calc(100vw - 20px)); padding: 10px 14px; white-space: pre-line;
+  background: var(--vanilla-custard); color: var(--deep-space-blue);
+  border: 3px solid var(--deep-space-blue); border-radius: 16px; box-shadow: 0 5px 0 var(--blue-4), 0 12px 24px rgba(0, 0, 0, 0.35);
+  font-weight: 700; font-size: 14px; line-height: 1.35; pointer-events: none;
+}
 .card::before {
   content: ''; position: absolute; inset: -5px; border-radius: 29px; pointer-events: none; opacity: 0;
 }
