@@ -3,7 +3,7 @@
  * Le choix de la musique selon la longueur de la série se fait dans content/empty-hands.js.
  */
 (() => {
-  const { bell, brass, choir, clap, organ, playMelody, thump, violin } = App.instruments;
+  const { bell, brass, clap, organ, piano, playMelody, thump, violin } = App.instruments;
   const { noise, noteToFreq, tone } = App.synth;
 
   /* « Wah wah wah waaah », avec une longue plainte à la fin. */
@@ -153,12 +153,22 @@
       [3, 3.6, 4.2, 4.8].forEach((at) => clap(at, 0.25));
     },
 
-    /* Chœur céleste : le joueur accède à la sainteté. */
-    heavenlyChoir() {
-      choir([53, 60, 65, 69], 0, 1.9, 0.3);
-      choir([48, 60, 64, 67], 1.7, 1.9, 0.3);
-      choir([53, 57, 60, 65, 72], 3.4, 2.4, 0.34);
-      [77, 81, 84].forEach((note, i) => bell(noteToFreq(note), 3.6 + i * 0.15, 0.07, 1.4));
+    /* Grand désespoir de cinéma : piano mélancolique en la mineur, puis violon éploré. */
+    despair() {
+      const beat = 0.24;
+      const bars = [
+        [57, 64, 69, 72, 69, 64], // la mineur
+        [53, 60, 65, 69, 65, 60], // fa
+        [48, 55, 64, 67, 64, 55], // do
+        [52, 59, 64, 68, 64, 59], // mi
+      ];
+      bars.flat().forEach((note, i) => piano(note, i * beat, 1.3, 0.2));
+
+      const lament = [[76, 4], [74, 1], [72, 1], [72, 4], [69, 2], [67, 3], [72, 1.5], [74, 1.5], [71, 4], [68, 2]];
+      const end = playMelody(lament, { beat, play: (note, at, duration) => violin(note, at, duration, 0.12) });
+
+      [45, 57, 60, 64, 69].forEach((note, i) => piano(note, end + i * 0.05, 2.4, 0.2));
+      violin(69, end, 2, 0.12);
     },
   };
 

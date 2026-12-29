@@ -130,10 +130,15 @@
     },
     {
       from: 19,
-      title: 'Béatification',
-      tune: 'heavenlyChoir',
-      emojis: ['😇', '🕊️', '🪽'],
-      messages: ['{count} mains vides : {name} a dépassé le concept de points.', '{name}, priez pour nos dés.', 'La légende racontera cette série de {count}.', '{name} ne joue plus aux dés, {name} médite.'],
+      title: 'Désespoir total',
+      tune: 'despair',
+      emojis: ['😭', '💔', '🌧️'],
+      messages: [
+        '{count} mains vides. {name} regarde la pluie tomber par la fenêtre.',
+        'Générique de fin. Tout le monde pleure. Surtout {name}.',
+        'Même les dés de {name} ont les larmes aux yeux.',
+        '{count} zéros… On en fera un film, et il finira mal.',
+      ],
     },
   ];
 

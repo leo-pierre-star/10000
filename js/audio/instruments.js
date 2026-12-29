@@ -73,16 +73,12 @@
     });
   }
 
-  /* Voix de chœur « aaah ». */
-  function choir(notes, at, duration, volume) {
-    notes.forEach((note) => {
-      [-7, 7].forEach((detune) => {
-        tone({
-          freq: noteToFreq(note), at, duration, type: 'sawtooth', volume: volume / notes.length,
-          attack: 0.35, hold: 0.7, lowpass: 900, detune, vibrato: { rate: 4.5, depth: 14 },
-        });
-      });
-    });
+  /* Piano feutré : la note s'éteint d'elle-même. */
+  function piano(note, at, duration, volume) {
+    const freq = noteToFreq(note);
+    tone({ freq, at, duration, type: 'triangle', volume });
+    tone({ freq: freq * 2, at, duration: duration * 0.6, volume: volume * 0.3 });
+    tone({ freq: freq * 3, at, duration: duration * 0.3, volume: volume * 0.12 });
   }
 
   /* Langue de belle-mère (sans-gêne) : « pouêêêt ». */
@@ -173,7 +169,7 @@
     violin,
     accordion,
     organ,
-    choir,
+    piano,
     partyHorn,
     bell,
     thump,
