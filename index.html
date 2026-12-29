@@ -19,7 +19,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/setup.css">
+  <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/win.css">
+  <link rel="stylesheet" href="css/stats.css">
+  <link rel="stylesheet" href="css/dialogs.css">
+  <link rel="stylesheet" href="css/dev.css">
+  <link rel="stylesheet" href="css/reduced-motion.css">
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -29,7 +37,7 @@
 
   <div id="app">
     <!-- Écran 1 : création de la partie -->
-    <section id="screen-setup" class="screen setup" aria-labelledby="logo">
+    <section id="screen-setup" class="screen setup" hidden aria-labelledby="logo">
       <div class="dice-deco" id="dice-deco" aria-hidden="true"></div>
       <h1 class="logo" id="logo" aria-label="10 000">
         <span class="logo-line l1" data-split aria-hidden="true">10</span>
@@ -79,7 +87,7 @@
       <section class="entry" id="entry" aria-label="Saisie du score du tour">
         <div class="entry-head">
           <div class="entry-who">
-            <span class="turn-label">Au tour de <strong class="turn-name" id="turn-name">—</strong></span>
+            <span class="turn-label"><span id="turn-prefix">Au tour de</span> <strong class="turn-name" id="turn-name">—</strong></span>
             <output class="turn-total" id="turn-total" for="free">0</output>
           </div>
           <div class="entry-free">
@@ -89,7 +97,7 @@
         </div>
         <div class="info-row">
           <p class="hint" id="hint" role="status"></p>
-          <div class="tokens" id="tokens" aria-label="Raccourcis ajoutés"></div>
+          <div class="tokens" id="tokens" aria-label="Raccourci choisi"></div>
         </div>
         <div class="chips" id="chips"></div>
         <div class="entry-actions">
@@ -105,9 +113,11 @@
 
   <!-- Couches d'effets -->
   <div class="tip" id="tip" role="tooltip" hidden></div>
+  <div class="fx-gloom" id="fx-gloom" aria-hidden="true"></div>
   <div class="fx-pulse" id="fx-pulse" aria-hidden="true"></div>
   <div class="fx-banner" id="fx-banner" aria-hidden="true"></div>
   <div class="fx-big" id="fx-big" aria-hidden="true"></div>
+  <div class="fx-particles" id="fx-particles" aria-hidden="true"></div>
   <div class="fx-flash" id="fx-flash" aria-hidden="true"></div>
   <div class="toast-wrap" id="toast-wrap" aria-live="assertive"></div>
 
@@ -177,14 +187,41 @@
 
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/confetti.browser.min.js"></script>
-  <script src="js/rules.js"></script>
-  <script src="js/store.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/fx.js"></script>
-  <script src="js/stats.js"></script>
-  <script src="js/setup.js"></script>
-  <script src="js/board.js"></script>
+  <!-- L'ordre compte : un fichier vient toujours après ceux qu'il utilise. -->
+  <script src="js/namespace.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/random.js"></script>
+  <script src="js/dom.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game/rules.js"></script>
+  <script src="js/game/threats.js"></script>
+  <script src="js/game/stats.js"></script>
+  <script src="js/game/rating.js"></script>
+  <script src="js/content/phrases.js"></script>
+  <script src="js/content/empty-hands.js"></script>
+  <script src="js/audio/synth.js"></script>
+  <script src="js/audio/instruments.js"></script>
+  <script src="js/audio/sounds.js"></script>
+  <script src="js/audio/celebrations.js"></script>
+  <script src="js/audio/sad-tunes.js"></script>
+  <script src="js/effects/colors.js"></script>
+  <script src="js/effects/motion.js"></script>
+  <script src="js/effects/scheduler.js"></script>
+  <script src="js/effects/screen.js"></script>
+  <script src="js/effects/texts.js"></script>
+  <script src="js/effects/confetti.js"></script>
+  <script src="js/effects/scenes.js"></script>
+  <script src="js/ui/tooltip.js"></script>
+  <script src="js/ui/confirm-dialog.js"></script>
+  <script src="js/ui/countdown.js"></script>
+  <script src="js/ui/stats-panel.js"></script>
+  <script src="js/ui/setup-screen.js"></script>
+  <script src="js/ui/player-cards.js"></script>
+  <script src="js/ui/turn-entry.js"></script>
+  <script src="js/ui/win-screen.js"></script>
+  <script src="js/ui/turn-animations.js"></script>
+  <script src="js/ui/board-screen.js"></script>
   <script src="js/dev.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
