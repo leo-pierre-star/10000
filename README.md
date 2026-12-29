@@ -5,12 +5,15 @@ Mobile first, très animée et sonore (sons synthétisés avec la Web Audio API,
 
 ## Structure
 
-Pas d'étape de build : `index.html` charge `js/main.js`, qui importe le reste (modules JavaScript natifs).
+Pas d'étape de build ni de modules : `index.html` charge les scripts l'un après l'autre, et s'ouvre par un simple double-clic.
+Chaque fichier est enfermé dans une fonction et partage ce qui est utile aux autres dans `App.<nomDuFichier>`.
+Pour ajouter un fichier, l'ajouter aussi à la liste en bas d'`index.html`, après ceux dont il dépend.
 
 ```
 index.html            page unique (création de partie, tableau de scores, calques d'effets)
 css/                  un fichier par écran ; palette en variables CSS dans base.css
 js/
+  namespace.js        crée l'objet App
   main.js             point d'entrée : enchaîne les écrans
   game/               logique pure, sans DOM, couverte par les tests
     rules.js            règles, déroulé d'un tour, annulation
@@ -47,15 +50,12 @@ Seule la police Google Fonts (Unbounded, Space Grotesk) est chargée à distance
 
 ## Tester en local
 
-```
-npm start    # ou : python3 -m http.server 8000
-npm test     # Node 22 ou plus, aucune dépendance à installer
-```
+Ouvrir `index.html` par double-clic (idéalement avec les outils de développement en mode téléphone).
+Pour tester depuis un téléphone du même réseau : `npm start`, puis `http://<adresse de l'ordinateur>:8000`.
 
-Ouvrir <http://localhost:8000> (idéalement avec les outils de développement en mode téléphone).
-Ouvrir directement le fichier `index.html` ne marche pas : les modules ont besoin d'un serveur.
+Lancer les tests (Node 22 ou plus, aucune dépendance à installer) : `npm test`.
 
-Avec `?dev=1` (<http://localhost:8000/?dev=1>, ou en ligne), un petit bouton **DEV** apparaît en haut à gauche :
+Avec `?dev=1` à la fin de l'adresse (en local comme en ligne), un petit bouton **DEV** apparaît en haut à gauche :
 forcer un score, jouer chaque palier, chaque série de mains vides, une rétrogradation, un dépassement ou la victoire.
 
 ## Publier sur GitHub Pages

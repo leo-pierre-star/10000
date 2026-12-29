@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import {
-  createGame, createRematch, emptyHandStreak, hasOpened, playTurn, ranking, setActivePlayer, undoTurn, validateNames,
-} from '../js/game/rules.js';
 import { playAll, scores } from './helpers.js';
+import { App } from './app.js';
+
+const { createGame, createRematch, emptyHandStreak, hasOpened, playTurn, ranking, setActivePlayer, undoTurn, validateNames } = App.rules;
 
 test('noms : un champ vide devient « Joueur N »', () => {
   assert.deepEqual(validateNames([' Léo ', '']).names, ['Léo', 'Joueur 2']);

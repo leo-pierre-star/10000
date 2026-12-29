@@ -1,45 +1,48 @@
 /* Bulle d'explication des badges « danger » et « cible ». Le texte est lu dans l'attribut data-tip du badge. */
-/* global gsap */
-import { pop } from '../audio/sounds.js';
-import { byId, onEscape } from '../dom.js';
-import { isReducedMotion } from '../effects/motion.js';
+(() => {
+  const { pop } = App.sounds;
+  const { byId, onEscape } = App.dom;
+  const { isReducedMotion } = App.motion;
 
-const GAP = 8; // espace entre la bulle et le badge
-const MARGIN = 10; // espace minimal avec le bord de l'écran
+  const GAP = 8; // espace entre la bulle et le badge
+  const MARGIN = 10; // espace minimal avec le bord de l'écran
 
-const bubble = byId('tip');
-let openedBy = null;
+  const bubble = byId('tip');
+  let openedBy = null;
 
-export function hideTooltip() {
-  bubble.hidden = true;
-  openedBy = null;
-}
-
-export function toggleTooltip(badge) {
-  if (openedBy === badge) {
-    hideTooltip();
-    return;
+  function hideTooltip() {
+    bubble.hidden = true;
+    openedBy = null;
   }
-  pop();
-  openedBy = badge;
-  bubble.textContent = badge.dataset.tip;
-  bubble.hidden = false;
 
-  // Sous le badge, ou au-dessus s'il n'y a pas la place.
-  const box = badge.getBoundingClientRect();
-  const fitsBelow = box.bottom + bubble.offsetHeight + 2 * GAP <= window.innerHeight;
-  const top = fitsBelow ? box.bottom + GAP : Math.max(GAP, box.top - bubble.offsetHeight - GAP);
-  const left = Math.max(MARGIN, Math.min(box.left, window.innerWidth - bubble.offsetWidth - MARGIN));
-  bubble.style.top = `${top}px`;
-  bubble.style.left = `${left}px`;
+  function toggleTooltip(badge) {
+    if (openedBy === badge) {
+      hideTooltip();
+      return;
+    }
+    pop();
+    openedBy = badge;
+    bubble.textContent = badge.dataset.tip;
+    bubble.hidden = false;
 
-  if (!isReducedMotion()) {
-    gsap.fromTo(bubble, { scale: 0.85, opacity: 0, y: -6 }, { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: 'back.out(2.5)', clearProps: 'transform,opacity' });
+    // Sous le badge, ou au-dessus s'il n'y a pas la place.
+    const box = badge.getBoundingClientRect();
+    const fitsBelow = box.bottom + bubble.offsetHeight + 2 * GAP <= window.innerHeight;
+    const top = fitsBelow ? box.bottom + GAP : Math.max(GAP, box.top - bubble.offsetHeight - GAP);
+    const left = Math.max(MARGIN, Math.min(box.left, window.innerWidth - bubble.offsetWidth - MARGIN));
+    bubble.style.top = `${top}px`;
+    bubble.style.left = `${left}px`;
+
+    if (!isReducedMotion()) {
+      gsap.fromTo(bubble, { scale: 0.85, opacity: 0, y: -6 }, { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: 'back.out(2.5)', clearProps: 'transform,opacity' });
+    }
   }
-}
 
-export function initTooltip() {
-  document.addEventListener('click', hideTooltip);
-  onEscape(hideTooltip);
-  window.addEventListener('resize', hideTooltip);
-}
+  function initTooltip() {
+    document.addEventListener('click', hideTooltip);
+    onEscape(hideTooltip);
+    window.addEventListener('resize', hideTooltip);
+  }
+
+  App.tooltip = { hideTooltip, toggleTooltip, initTooltip };
+})();

@@ -187,6 +187,41 @@
 
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/confetti.browser.min.js"></script>
-  <script type="module" src="js/main.js"></script>
+  <!-- L'ordre compte : un fichier vient toujours après ceux qu'il utilise. -->
+  <script src="js/namespace.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/random.js"></script>
+  <script src="js/dom.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game/rules.js"></script>
+  <script src="js/game/threats.js"></script>
+  <script src="js/game/stats.js"></script>
+  <script src="js/game/rating.js"></script>
+  <script src="js/content/phrases.js"></script>
+  <script src="js/content/empty-hands.js"></script>
+  <script src="js/audio/synth.js"></script>
+  <script src="js/audio/instruments.js"></script>
+  <script src="js/audio/sounds.js"></script>
+  <script src="js/audio/celebrations.js"></script>
+  <script src="js/audio/sad-tunes.js"></script>
+  <script src="js/effects/colors.js"></script>
+  <script src="js/effects/motion.js"></script>
+  <script src="js/effects/scheduler.js"></script>
+  <script src="js/effects/screen.js"></script>
+  <script src="js/effects/texts.js"></script>
+  <script src="js/effects/confetti.js"></script>
+  <script src="js/effects/scenes.js"></script>
+  <script src="js/ui/tooltip.js"></script>
+  <script src="js/ui/confirm-dialog.js"></script>
+  <script src="js/ui/countdown.js"></script>
+  <script src="js/ui/stats-panel.js"></script>
+  <script src="js/ui/setup-screen.js"></script>
+  <script src="js/ui/player-cards.js"></script>
+  <script src="js/ui/turn-entry.js"></script>
+  <script src="js/ui/win-screen.js"></script>
+  <script src="js/ui/turn-animations.js"></script>
+  <script src="js/ui/board-screen.js"></script>
+  <script src="js/dev.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

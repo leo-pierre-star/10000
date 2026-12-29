@@ -1,4 +1,6 @@
-import { createGame, playTurn } from '../js/game/rules.js';
+import { App } from './app.js';
+
+const { createGame, playTurn } = App.rules;
 
 /* Joue une suite de tours (0 = main vide) ; les joueurs s'appellent A, B, C… et jouent à tour de rôle. */
 export function playAll(playerCount, turns) {

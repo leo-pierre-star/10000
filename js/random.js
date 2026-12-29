@@ -1,7 +1,11 @@
-export function randomBetween(min, max) {
-  return min + Math.random() * (max - min);
-}
+(() => {
+  function randomBetween(min, max) {
+    return min + Math.random() * (max - min);
+  }
 
-export function pickRandom(list) {
-  return list[Math.floor(Math.random() * list.length)];
-}
+  function pickRandom(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  App.random = { randomBetween, pickRandom };
+})();

@@ -5,66 +5,69 @@
  *   cancelAll()        coupe tout : animations en cours, tâches en attente et sons
  * Une promesse annulée est rejetée avec CANCELLED, ce qui interrompt aussi la suite de la tâche.
  */
-/* global gsap */
-import { stopAllSounds } from '../audio/synth.js';
+(() => {
+  const { stopAllSounds } = App.synth;
 
-export const CANCELLED = Symbol('animation annulée');
+  const CANCELLED = Symbol('animation annulée');
 
-const running = new Set(); // { animation, reject }
-const cancelListeners = [];
-let queue = Promise.resolve();
-let generation = 0; // augmente à chaque cancelAll() : les tâches des générations passées sont ignorées
+  const running = new Set(); // { animation, reject }
+  const cancelListeners = [];
+  let queue = Promise.resolve();
+  let generation = 0; // augmente à chaque cancelAll() : les tâches des générations passées sont ignorées
 
-export function track(animation) {
-  const promise = new Promise((resolve, reject) => {
-    const entry = { animation, reject };
-    running.add(entry);
-    const onComplete = animation.eventCallback('onComplete');
-    animation.eventCallback('onComplete', () => {
-      running.delete(entry);
-      onComplete?.();
-      resolve();
+  function track(animation) {
+    const promise = new Promise((resolve, reject) => {
+      const entry = { animation, reject };
+      running.add(entry);
+      const onComplete = animation.eventCallback('onComplete');
+      animation.eventCallback('onComplete', () => {
+        running.delete(entry);
+        onComplete?.();
+        resolve();
+      });
     });
-  });
-  promise.catch(() => {}); // une annulation que personne n'attend n'est pas une erreur
-  return promise;
-}
+    promise.catch(() => {}); // une annulation que personne n'attend n'est pas une erreur
+    return promise;
+  }
 
-export function wait(seconds) {
-  return track(gsap.delayedCall(seconds, () => {}));
-}
+  function wait(seconds) {
+    return track(gsap.delayedCall(seconds, () => {}));
+  }
 
-/* Exécute `action` dans `seconds` secondes, sauf annulation entre-temps. */
-export function later(seconds, action) {
-  track(gsap.delayedCall(seconds, action));
-}
+  /* Exécute `action` dans `seconds` secondes, sauf annulation entre-temps. */
+  function later(seconds, action) {
+    track(gsap.delayedCall(seconds, action));
+  }
 
-/* Attrape les annulations, laisse passer les vraies erreurs. */
-export function ignoreCancellation(error) {
-  if (error !== CANCELLED) throw error;
-}
+  /* Attrape les annulations, laisse passer les vraies erreurs. */
+  function ignoreCancellation(error) {
+    if (error !== CANCELLED) throw error;
+  }
 
-export function enqueue(task) {
-  const taskGeneration = generation;
-  queue = queue
-    .then(() => (taskGeneration === generation ? task() : null))
-    .catch(ignoreCancellation)
-    .catch((error) => console.error(error));
-}
+  function enqueue(task) {
+    const taskGeneration = generation;
+    queue = queue
+      .then(() => (taskGeneration === generation ? task() : null))
+      .catch(ignoreCancellation)
+      .catch((error) => console.error(error));
+  }
 
-/* `listener` est appelé à chaque cancelAll(), pour nettoyer ce qui reste à l'écran. */
-export function onCancel(listener) {
-  cancelListeners.push(listener);
-}
+  /* `listener` est appelé à chaque cancelAll(), pour nettoyer ce qui reste à l'écran. */
+  function onCancel(listener) {
+    cancelListeners.push(listener);
+  }
 
-export function cancelAll() {
-  generation += 1;
-  const cancelled = [...running];
-  running.clear();
-  cancelled.forEach(({ animation, reject }) => {
-    animation.kill();
-    reject(CANCELLED);
-  });
-  stopAllSounds();
-  cancelListeners.forEach((listener) => listener());
-}
+  function cancelAll() {
+    generation += 1;
+    const cancelled = [...running];
+    running.clear();
+    cancelled.forEach(({ animation, reject }) => {
+      animation.kill();
+      reject(CANCELLED);
+    });
+    stopAllSounds();
+    cancelListeners.forEach((listener) => listener());
+  }
+
+  App.scheduler = { CANCELLED, track, wait, later, ignoreCancellation, enqueue, onCancel, cancelAll };
+})();

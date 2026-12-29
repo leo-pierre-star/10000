@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { SAD_TUNES } from '../js/audio/sad-tunes.js';
-import { EMPTY_HAND_STAGES, stageForStreak } from '../js/content/empty-hands.js';
+import { App } from './app.js';
+
+const { SAD_TUNES } = App.sadTunes;
+const { EMPTY_HAND_STAGES, stageForStreak } = App.emptyHands;
 
 test('une main vide isolée n’a pas de mise en scène', () => {
   assert.equal(stageForStreak(1), undefined);

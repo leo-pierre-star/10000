@@ -9,134 +9,138 @@
  *
  * Pour ajouter une étape, il suffit d'ajouter un bloc à la liste (triée par `from`).
  */
-export const EMPTY_HAND_STAGES = [
-  {
-    from: 2,
-    title: 'Aïe',
-    tune: 'sigh',
-    messages: ['Aïe, deux mains vides de suite…', 'Ça commence mal, {name}.', 'Les dés ne t’aiment pas, {name}.'],
-  },
-  {
-    from: 3,
-    title: 'Pas ton jour',
-    tune: 'trombone',
-    messages: ['C’est vraiment pas ton jour, {name} !', 'Trois de suite… les dés t’ont lâché.', '{name}, tu soufflais sur les dés ?'],
-  },
-  {
-    from: 4,
-    title: 'Nul nul nul',
-    tune: 'longTrombone',
-    emojis: ['🍅'],
-    messages: ['T’es nul nul nul, {name} !', 'Le public commence à lancer des tomates.', 'Même un âne ferait mieux, {name}.'],
-  },
-  {
-    from: 5,
-    title: 'Petit violon',
-    tune: 'violin',
-    emojis: ['🎻', '💧'],
-    messages: ['Un petit air de violon pour {name}…', 'Et si tu changeais de jeu, {name} ?', 'Une telle poisse, c’est du talent.'],
-  },
-  {
-    from: 6,
-    title: 'Avis de tempête',
-    tune: 'storm',
-    emojis: ['🌧️', '💧', '⚡'],
-    messages: ['Un nuage s’est installé au-dessus de {name}.', 'Météo : risque de zéro toute la soirée.', '{name}, prends un parapluie.'],
-  },
-  {
-    from: 7,
-    title: 'Silence gênant',
-    tune: 'crickets',
-    emojis: ['🦗'],
-    messages: ['…', 'Plus personne n’ose regarder {name}.', 'Quelqu’un veut dire quelque chose ? Non ?'],
-  },
-  {
-    from: 8,
-    title: 'Marche funèbre',
-    tune: 'funeralMarch',
-    emojis: ['⚰️', '🥀'],
-    messages: ['Ci-gît la chance de {name}.', 'Ni fleurs, ni couronnes, ni points.', 'Nous sommes réunis pour dire adieu aux dés de {name}.'],
-  },
-  {
-    from: 9,
-    title: 'On le perd !',
-    tune: 'flatline',
-    emojis: ['💔', '🚑'],
-    messages: ['Le score de {name} ne répond plus.', 'Heure du dernier point : il y a très longtemps.', 'Un médecin dans la salle ? {name} n’a plus de pouls.'],
-  },
-  {
-    from: 10,
-    title: 'Deuil national',
-    tune: 'deathKnell',
-    emojis: ['🖤', '🕯️'],
-    messages: ['10 zéros : il en faut 4 pour gagner, {name} exagère.', 'Une minute de silence pour {name}.', 'Les drapeaux sont en berne.'],
-  },
-  {
-    from: 11,
-    title: 'Traversée du désert',
-    tune: 'desertWind',
-    emojis: ['🌵', '🐪'],
-    messages: ['{name} n’a pas vu un point depuis des jours.', 'Le prochain score ? Sûrement un mirage.', 'Même le chameau a abandonné {name}.'],
-  },
-  {
-    from: 12,
-    title: 'Ça déraille',
-    tune: 'brokenMusicBox',
-    emojis: ['🧸', '🥺'],
-    messages: ['Même la boîte à musique n’en peut plus.', 'Une douzaine de zéros, {name} ! Je te les emballe ?', 'Quelqu’un pour un câlin à {name} ?'],
-  },
-  {
-    from: 13,
-    title: 'Malédiction',
-    tune: 'toccata',
-    emojis: ['🐈‍⬛', '🦇', '🕸️'],
-    messages: ['Treize. Évidemment.', '{name}, qui as-tu contrarié dans une vie antérieure ?', 'Vérifiez s’il y a un chat noir sous la table.'],
-  },
-  {
-    from: 14,
-    title: 'Game over',
-    tune: 'gameOver',
-    emojis: ['👾', '🕹️'],
-    messages: ['Insérez une pièce pour continuer.', '{name} a perdu toutes ses vies, et celles des voisins.', 'Niveau 14 atteint… dans le mauvais jeu.'],
-  },
-  {
-    from: 15,
-    title: 'Abonnés absents',
-    tune: 'busyTone',
-    emojis: ['📵', '☎️'],
-    messages: ['La chance de {name} n’est pas joignable.', 'Toutes nos lignes de points sont occupées.', 'Laissez un message après le zéro.'],
-  },
-  {
-    from: 16,
-    title: 'Naufrage',
-    tune: 'sinkingShip',
-    emojis: ['🚢', '🧊', '🌊'],
-    messages: ['Les dés et les joueurs d’abord !', 'L’orchestre continue de jouer pour {name}.', '{name} coule, mais avec élégance.'],
-  },
-  {
-    from: 17,
-    title: 'Fantôme',
-    tune: 'ghost',
-    emojis: ['👻'],
-    messages: ['{name} hante désormais cette partie.', 'Il paraît qu’on entend encore ses dés rouler la nuit…', 'Esprit de {name}, es-tu là ? Un point pour oui. Ah.'],
-  },
-  {
-    from: 18,
-    title: 'Chapeau l’artiste',
-    tune: 'offKeyFanfare',
-    emojis: ['🏅', '🤡', '👏'],
-    messages: ['18 ! On n’est même plus tristes, on admire.', 'Un musée a appelé pour récupérer les dés de {name}.', 'Mesdames et messieurs, {name} : le génie du néant.'],
-  },
-  {
-    from: 19,
-    title: 'Béatification',
-    tune: 'heavenlyChoir',
-    emojis: ['😇', '🕊️', '🪽'],
-    messages: ['{count} mains vides : {name} a dépassé le concept de points.', '{name}, priez pour nos dés.', 'La légende racontera cette série de {count}.', '{name} ne joue plus aux dés, {name} médite.'],
-  },
-];
+(() => {
+  const EMPTY_HAND_STAGES = [
+    {
+      from: 2,
+      title: 'Aïe',
+      tune: 'sigh',
+      messages: ['Aïe, deux mains vides de suite…', 'Ça commence mal, {name}.', 'Les dés ne t’aiment pas, {name}.'],
+    },
+    {
+      from: 3,
+      title: 'Pas ton jour',
+      tune: 'trombone',
+      messages: ['C’est vraiment pas ton jour, {name} !', 'Trois de suite… les dés t’ont lâché.', '{name}, tu soufflais sur les dés ?'],
+    },
+    {
+      from: 4,
+      title: 'Nul nul nul',
+      tune: 'longTrombone',
+      emojis: ['🍅'],
+      messages: ['T’es nul nul nul, {name} !', 'Le public commence à lancer des tomates.', 'Même un âne ferait mieux, {name}.'],
+    },
+    {
+      from: 5,
+      title: 'Petit violon',
+      tune: 'violin',
+      emojis: ['🎻', '💧'],
+      messages: ['Un petit air de violon pour {name}…', 'Et si tu changeais de jeu, {name} ?', 'Une telle poisse, c’est du talent.'],
+    },
+    {
+      from: 6,
+      title: 'Avis de tempête',
+      tune: 'storm',
+      emojis: ['🌧️', '💧', '⚡'],
+      messages: ['Un nuage s’est installé au-dessus de {name}.', 'Météo : risque de zéro toute la soirée.', '{name}, prends un parapluie.'],
+    },
+    {
+      from: 7,
+      title: 'Silence gênant',
+      tune: 'crickets',
+      emojis: ['🦗'],
+      messages: ['…', 'Plus personne n’ose regarder {name}.', 'Quelqu’un veut dire quelque chose ? Non ?'],
+    },
+    {
+      from: 8,
+      title: 'Marche funèbre',
+      tune: 'funeralMarch',
+      emojis: ['⚰️', '🥀'],
+      messages: ['Ci-gît la chance de {name}.', 'Ni fleurs, ni couronnes, ni points.', 'Nous sommes réunis pour dire adieu aux dés de {name}.'],
+    },
+    {
+      from: 9,
+      title: 'On le perd !',
+      tune: 'flatline',
+      emojis: ['💔', '🚑'],
+      messages: ['Le score de {name} ne répond plus.', 'Heure du dernier point : il y a très longtemps.', 'Un médecin dans la salle ? {name} n’a plus de pouls.'],
+    },
+    {
+      from: 10,
+      title: 'Deuil national',
+      tune: 'deathKnell',
+      emojis: ['🖤', '🕯️'],
+      messages: ['10 zéros : il en faut 4 pour gagner, {name} exagère.', 'Une minute de silence pour {name}.', 'Les drapeaux sont en berne.'],
+    },
+    {
+      from: 11,
+      title: 'Traversée du désert',
+      tune: 'desertWind',
+      emojis: ['🌵', '🐪'],
+      messages: ['{name} n’a pas vu un point depuis des jours.', 'Le prochain score ? Sûrement un mirage.', 'Même le chameau a abandonné {name}.'],
+    },
+    {
+      from: 12,
+      title: 'Ça déraille',
+      tune: 'brokenMusicBox',
+      emojis: ['🧸', '🥺'],
+      messages: ['Même la boîte à musique n’en peut plus.', 'Une douzaine de zéros, {name} ! Je te les emballe ?', 'Quelqu’un pour un câlin à {name} ?'],
+    },
+    {
+      from: 13,
+      title: 'Malédiction',
+      tune: 'toccata',
+      emojis: ['🐈‍⬛', '🦇', '🕸️'],
+      messages: ['Treize. Évidemment.', '{name}, qui as-tu contrarié dans une vie antérieure ?', 'Vérifiez s’il y a un chat noir sous la table.'],
+    },
+    {
+      from: 14,
+      title: 'Game over',
+      tune: 'gameOver',
+      emojis: ['👾', '🕹️'],
+      messages: ['Insérez une pièce pour continuer.', '{name} a perdu toutes ses vies, et celles des voisins.', 'Niveau 14 atteint… dans le mauvais jeu.'],
+    },
+    {
+      from: 15,
+      title: 'Abonnés absents',
+      tune: 'busyTone',
+      emojis: ['📵', '☎️'],
+      messages: ['La chance de {name} n’est pas joignable.', 'Toutes nos lignes de points sont occupées.', 'Laissez un message après le zéro.'],
+    },
+    {
+      from: 16,
+      title: 'Naufrage',
+      tune: 'sinkingShip',
+      emojis: ['🚢', '🧊', '🌊'],
+      messages: ['Les dés et les joueurs d’abord !', 'L’orchestre continue de jouer pour {name}.', '{name} coule, mais avec élégance.'],
+    },
+    {
+      from: 17,
+      title: 'Fantôme',
+      tune: 'ghost',
+      emojis: ['👻'],
+      messages: ['{name} hante désormais cette partie.', 'Il paraît qu’on entend encore ses dés rouler la nuit…', 'Esprit de {name}, es-tu là ? Un point pour oui. Ah.'],
+    },
+    {
+      from: 18,
+      title: 'Chapeau l’artiste',
+      tune: 'offKeyFanfare',
+      emojis: ['🏅', '🤡', '👏'],
+      messages: ['18 ! On n’est même plus tristes, on admire.', 'Un musée a appelé pour récupérer les dés de {name}.', 'Mesdames et messieurs, {name} : le génie du néant.'],
+    },
+    {
+      from: 19,
+      title: 'Béatification',
+      tune: 'heavenlyChoir',
+      emojis: ['😇', '🕊️', '🪽'],
+      messages: ['{count} mains vides : {name} a dépassé le concept de points.', '{name}, priez pour nos dés.', 'La légende racontera cette série de {count}.', '{name} ne joue plus aux dés, {name} médite.'],
+    },
+  ];
 
-/* Étape à mettre en scène pour une série donnée (undefined pour une seule main vide). */
-export function stageForStreak(streak) {
-  return EMPTY_HAND_STAGES.findLast(({ from }) => streak >= from);
-}
+  /* Étape à mettre en scène pour une série donnée (undefined pour une seule main vide). */
+  function stageForStreak(streak) {
+    return EMPTY_HAND_STAGES.findLast(({ from }) => streak >= from);
+  }
+
+  App.emptyHands = { EMPTY_HAND_STAGES, stageForStreak };
+})();

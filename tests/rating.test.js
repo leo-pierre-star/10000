@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { rateGame } from '../js/game/rating.js';
-import { computeAwards, computePlayerStats } from '../js/game/stats.js';
 import { playAll } from './helpers.js';
+import { App } from './app.js';
+
+const { rateGame } = App.rating;
+const { computeAwards, computePlayerStats } = App.stats;
 
 /* Partie terminée où `scored` tours sur `total` ont marqué des points. */
 function gameWithSuccess(scored, total) {

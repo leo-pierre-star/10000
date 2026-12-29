@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { findDangers, findTargets } from '../js/game/threats.js';
 import { playAll } from './helpers.js';
+import { App } from './app.js';
+
+const { findDangers, findTargets } = App.threats;
 
 test('danger : le niveau dépend de l’écart avec le poursuivant le plus proche', () => {
   const levelFor = (gap) => findDangers(playAll(2, [3000, 3000 - gap])).get('p1')?.level;
