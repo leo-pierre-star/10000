@@ -1,0 +1,9 @@
+/* ---------- Mouvement réduit ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .btn-go::after, .card.active::after, .card-turn, .win-rays, .tok, .hint, .card::before, .badge-danger { animation: none !important; }
+  .card.active::after { opacity: 1; }
+  * { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+html.reduced .blob, html.reduced .btn-go::after, html.reduced .card.active::after, html.reduced .card-turn, html.reduced .win-rays, html.reduced .card::before, html.reduced .badge-danger { animation: none !important; }
+html.reduced .card.active::after { opacity: 1; }

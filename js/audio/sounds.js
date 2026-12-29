@@ -1,0 +1,100 @@
+/* Sons de l'interface et des événements de jeu. Voir aussi celebrations.js (joie) et sad-tunes.js (tristesse). */
+import { bell, brass, thump } from './instruments.js';
+import { noise, noteToFreq, tone } from './synth.js';
+
+/* ---------- Interface ---------- */
+
+/* Note de plus en plus haute selon la position du bouton. */
+export function tap(position) {
+  tone({ freq: noteToFreq(67 + position * 2), duration: 0.09, volume: 0.12, type: 'triangle' });
+}
+
+export function click() {
+  tone({ freq: 330, toFreq: 220, duration: 0.07, volume: 0.1, type: 'triangle' });
+}
+
+export function pop() {
+  tone({ freq: 300, toFreq: 900, duration: 0.09, volume: 0.14 });
+}
+
+export function clear() {
+  tone({ freq: 500, toFreq: 180, duration: 0.16, volume: 0.12, type: 'triangle' });
+  noise({ freq: 2500, duration: 0.08, volume: 0.05 });
+}
+
+export function whoosh() {
+  noise({ freq: 300, toFreq: 3200, q: 0.8, duration: 0.45, volume: 0.14, attack: 0.12 });
+}
+
+export function undo() {
+  tone({ freq: 700, toFreq: 250, duration: 0.22, volume: 0.14, type: 'sawtooth', lowpass: 1500 });
+  tone({ freq: 500, toFreq: 200, at: 0.1, duration: 0.22, volume: 0.1, type: 'sawtooth', lowpass: 1200 });
+}
+
+export function error() {
+  tone({ freq: 220, duration: 0.14, volume: 0.18, type: 'square', lowpass: 900 });
+  tone({ freq: 165, at: 0.15, duration: 0.28, volume: 0.2, type: 'square', lowpass: 700 });
+}
+
+/* Décompte 3, 2, 1, puis « GO ! » à 0. */
+export function countdown(n) {
+  if (n === 0) {
+    brass(72, 0, 0.5, 0.25);
+    brass(79, 0.02, 0.5, 0.2);
+    bell(noteToFreq(96), 0, 0.12, 0.8);
+    return;
+  }
+  const step = (3 - n) * 2;
+  tone({ freq: noteToFreq(60 + step), duration: 0.22, volume: 0.28, type: 'square', lowpass: 1800 });
+  tone({ freq: noteToFreq(72 + step), duration: 0.22, volume: 0.1 });
+}
+
+/* ---------- Événements de jeu ---------- */
+
+const PENTATONIC = [0, 2, 4, 7, 9];
+
+/* Points marqués : plus le score est gros, plus la note est haute. */
+export function points(value) {
+  const step = Math.min(14, Math.floor(value / 100));
+  const freq = noteToFreq(60 + 12 * Math.floor(step / 5) + PENTATONIC[step % 5]);
+  bell(freq, 0, 0.26);
+  if (value >= 1000) bell(freq * 1.5, 0.09, 0.14, 0.7);
+  tone({ freq: freq * 4, duration: 0.12, volume: 0.05 });
+}
+
+export function emptyHand() {
+  tone({ freq: 330, toFreq: 140, duration: 0.45, volume: 0.2, type: 'sawtooth', lowpass: 900 });
+  tone({ freq: 247, toFreq: 110, at: 0.2, duration: 0.5, volume: 0.2, type: 'sawtooth', lowpass: 700 });
+}
+
+/* Sirène : un adversaire est tout proche (level 2 ou 3). */
+export function danger(level) {
+  const beeps = level >= 3 ? 4 : 2;
+  for (let i = 0; i < beeps; i++) {
+    tone({ freq: i % 2 ? 660 : 880, at: i * 0.15, duration: 0.14, volume: 0.16, type: 'square', lowpass: 2400 });
+  }
+  thump(0, 0.35);
+}
+
+/* Rétrogradation : grande chute. */
+export function demotion() {
+  tone({ freq: 900, toFreq: 70, duration: 1.1, volume: 0.22, type: 'sawtooth', lowpass: 2200, toLowpass: 120 });
+  tone({ freq: 450, toFreq: 40, at: 0.05, duration: 1.2, volume: 0.2, type: 'square', lowpass: 900, toLowpass: 90 });
+  noise({ filter: 'lowpass', freq: 3000, toFreq: 120, duration: 1, volume: 0.3, attack: 0.02 });
+  [67, 63, 60, 55].forEach((note, i) => {
+    tone({ freq: noteToFreq(note), at: 0.35 + i * 0.22, duration: 0.3, volume: 0.14, type: 'sawtooth', lowpass: 900 });
+  });
+  thump(0, 0.5);
+}
+
+/* Dépassement des 10 000 : explosion, puis quatre notes dépitées. */
+export function bust() {
+  noise({ filter: 'lowpass', freq: 2600, toFreq: 60, duration: 1, volume: 0.55, attack: 0.003 });
+  tone({ freq: 140, toFreq: 28, duration: 0.9, volume: 0.6, attack: 0.003 });
+  [62, 61, 60].forEach((note, i) => {
+    const freq = noteToFreq(note);
+    tone({ freq, toFreq: freq * 0.97, at: 0.5 + i * 0.3, duration: 0.28, volume: 0.16, type: 'sawtooth', lowpass: 800 });
+  });
+  const last = noteToFreq(55);
+  tone({ freq: last, toFreq: last * 0.7, at: 1.4, duration: 0.9, volume: 0.16, type: 'sawtooth', lowpass: 800 });
+}

@@ -5,35 +5,58 @@ Mobile first, très animée et sonore (sons synthétisés avec la Web Audio API,
 
 ## Structure
 
+Pas d'étape de build : `index.html` charge `js/main.js`, qui importe le reste (modules JavaScript natifs).
+
 ```
-index.html              page unique (écran de création + tableau de scores + calques d'effets)
-manifest.webmanifest    installation sur l'écran d'accueil
-css/style.css           styles (palette en variables CSS)
-js/rules.js             Game    : règles du jeu, logique pure (ouverture, rétrogradation, dépassement, annulation)
-js/store.js             Store   : sauvegarde localStorage (partie, noms, son coupé)
-js/audio.js             Sound   : sons synthétisés (oscillateurs + bruit filtré)
-js/fx.js                FX      : GSAP, confettis, bandeaux, paliers, rétrogradation, dépassement, victoire
-js/stats.js             Stats   : statistiques, note de la partie, historique des parties
-js/setup.js             Setup   : écran 1, création de la partie
-js/board.js             Board   : écran 2, cartes joueurs, saisie du tour, victoire
-js/dev.js               Dev     : outils de test, actifs avec ?dev=1
-js/app.js               App     : décompte et enchaînement des écrans
-vendor/                 GSAP 3.12.5 et canvas-confetti (copies locales, pas de CDN)
-icons/                  apple-touch-icon (180), icônes 192 et 512
+index.html            page unique (création de partie, tableau de scores, calques d'effets)
+css/                  un fichier par écran ; palette en variables CSS dans base.css
+js/
+  main.js             point d'entrée : enchaîne les écrans
+  game/               logique pure, sans DOM, couverte par les tests
+    rules.js            règles, déroulé d'un tour, annulation
+    threats.js          qui menace qui (badges danger et cible)
+    stats.js            statistiques et distinctions
+    rating.js           note de la partie
+  content/            textes de l'appli : messages, bandeaux, étapes des mains vides
+  audio/              sons synthétisés
+    synth.js            moteur Web Audio (note, bruit, volume, arrêt)
+    instruments.js      cuivre, cor, violon, cloche, applaudissements…
+    sounds.js           sons de l'interface et du jeu
+    celebrations.js     paliers et victoire
+    sad-tunes.js        musiques des mains vides
+  effects/            animations : file d'attente, textes géants, confettis, grandes scènes
+  ui/                 un fichier par écran ou composant
+  storage.js          sauvegarde dans localStorage
+  dev.js              outils de test (?dev=1)
+tests/                tests des règles, de la note et des contenus
+vendor/               GSAP 3.12.5 et canvas-confetti (copies locales, pas de CDN)
 ```
 
-Les scripts sont des scripts classiques, chargés dans l'ordre des dépendances (un objet global par module).
 Seule la police Google Fonts (Unbounded, Space Grotesk) est chargée à distance ; hors ligne, des polices système prennent le relais.
+
+### Où modifier quoi ?
+
+| Je veux changer…                         | Fichier |
+| ---------------------------------------- | ------- |
+| les scores présélectionnés               | `SHORTCUTS` dans `js/ui/turn-entry.js` |
+| la sévérité de la note                   | `SCALES` dans `js/game/rating.js` |
+| les messages et étapes des mains vides   | `js/content/empty-hands.js` |
+| les autres textes d'animation            | `js/content/phrases.js` |
+| le son d'un palier ou de la victoire     | `js/audio/celebrations.js` |
+| l'effet visuel d'un palier               | `MILESTONE_SCENES` dans `js/effects/scenes.js` |
 
 ## Tester en local
 
 ```
-python -m http.server 8000
+npm start    # ou : python3 -m http.server 8000
+npm test     # Node 22 ou plus, aucune dépendance à installer
 ```
 
-puis ouvrir <http://localhost:8000> (idéalement avec les outils de développement en mode téléphone).
-Avec `?dev=1` (<http://localhost:8000/?dev=1>), un petit bouton **DEV** apparaît en haut à gauche :
-forcer un score, tester chaque palier de 1 000 à 9 000, simuler une rétrogradation, un dépassement ou la victoire.
+Ouvrir <http://localhost:8000> (idéalement avec les outils de développement en mode téléphone).
+Ouvrir directement le fichier `index.html` ne marche pas : les modules ont besoin d'un serveur.
+
+Avec `?dev=1` (<http://localhost:8000/?dev=1>, ou en ligne), un petit bouton **DEV** apparaît en haut à gauche :
+forcer un score, jouer chaque palier, chaque série de mains vides, une rétrogradation, un dépassement ou la victoire.
 
 ## Publier sur GitHub Pages
 
@@ -56,8 +79,9 @@ Le son WebAudio est coupé si le commutateur « silencieux » de l'iPhone est ac
 - **Danger** : une carte s'illumine (jaune, orange, rouge) quand un adversaire est à moins de 1 000 points derrière elle ; un son d'alerte retentit quand l'écart devient serré.
 - **Statistiques** : bouton en haut (et sur l'écran de victoire) avec les records (roi de la main vide, pire série de mains vides, meilleur tour, maître de la rétrogradation, le plus rétrogradé, dépassements, ouvertures ratées) et un tableau par joueur.
 - **Note de la partie** (sur 10, à la victoire) : rythme 25 % (peu de tours par joueur), gros scores 25 % (meilleur tour et moyenne), suspense 20 % (le 2ᵉ termine près de 10 000),
-  rebondissements 15 % (rétrogradations), réussite collective 15 % (peu de mains vides, dépassements et ouvertures ratées). Les barèmes sont dans `rating()` de `js/stats.js`.
+  rebondissements 15 % (rétrogradations), réussite collective 15 % (part de tours qui marquent des points : 15 % donne 0/10, 50 % donne 10/10).
   Chaque partie terminée est gardée dans l'historique (50 dernières, en `localStorage`), consultable depuis l'écran de création ou les statistiques.
+- **Mains vides d'affilée** : à partir de 2, chaque série jusqu'à 19 a ses messages et (dès 3) sa musique, de plus en plus tristes et absurdes.
 - **Paliers** : à chaque millier franchi (1 000 à 9 000, même plusieurs en un tour), animation et son de plus en plus impressionnants.
 
 La partie est sauvegardée automatiquement dans `localStorage` ; « Nouvelle partie » demande confirmation.

@@ -1,0 +1,11 @@
+/* ---------- Outils de test (?dev=1) ---------- */
+
+.dev { position: fixed; left: 4px; top: calc(var(--sat) + 2px); z-index: 1000; font-size: 12px; opacity: 0.9; }
+.dev button {
+  min-height: 36px; padding: 0 10px; border: 2px solid var(--blue-4); border-radius: 10px;
+  background: var(--vanilla-custard); color: var(--deep-space-blue); font-weight: 700; cursor: pointer;
+}
+.dev-toggle { display: block; min-height: 20px !important; height: 20px; padding: 0 6px !important; font-size: 10px; line-height: 1; background: var(--flag-red) !important; color: var(--vanilla-custard) !important; }
+.dev-body { position: absolute; left: 0; top: 24px; width: 230px; max-height: 85vh; overflow-y: auto; display: grid; gap: 6px; padding: 8px; border-radius: 12px; background: rgba(0, 26, 41, 0.95); }
+.dev-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.dev-row input { width: 80px; min-height: 36px; padding: 0 8px; border-radius: 10px; border: 2px solid var(--blue-4); font-size: 16px; }
