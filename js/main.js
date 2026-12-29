@@ -11,6 +11,7 @@
   const { initConfirmDialog } = App.confirmDialog;
   const { playCountdown } = App.countdown;
   const { hideSetupScreen, initSetupScreen, showSetupScreen } = App.setupScreen;
+  const { initOffline } = App.offline;
   const { initStatsPanel } = App.statsPanel;
   const { initTooltip } = App.tooltip;
   const { showRandomBanner } = App.turnAnimations;
@@ -54,6 +55,7 @@
     onRematch: () => startGame(createRematch(getGame()), leaveBoard),
   });
   initDevTools();
+  initOffline();
 
   const savedGame = loadGame();
   if (savedGame) showBoardScreen(savedGame);

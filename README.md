@@ -11,12 +11,14 @@ Pour ajouter un fichier, l'ajouter aussi à la liste en bas d'`index.html`, apr�
 
 ```
 index.html            page unique (création de partie, tableau de scores, calques d'effets)
+sw.js                 copie de l'appli pour jouer sans réseau (service worker)
 css/                  un fichier par écran ; palette en variables CSS dans base.css
 js/
   namespace.js        crée l'objet App
   main.js             point d'entrée : enchaîne les écrans
   game/               logique pure, sans DOM, couverte par les tests
     rules.js            règles, déroulé d'un tour, annulation
+    player-order.js     déplacement d'un joueur, choix de celui qui commence
     threats.js          qui menace qui (badges danger et cible)
     stats.js            statistiques et distinctions
     rating.js           note de la partie
@@ -28,14 +30,27 @@ js/
     celebrations.js     paliers et victoire
     sad-tunes.js        musiques des mains vides
   effects/            animations : file d'attente, textes géants, confettis, grandes scènes
-  ui/                 un fichier par écran ou composant
+  ui/                 un fichier par écran ou composant (drag-sort.js : glisser pour trier)
   storage.js          sauvegarde dans localStorage
+  wake-lock.js        écran allumé pendant la partie
+  offline.js          installe sw.js
   dev.js              outils de test (?dev=1)
 tests/                tests des règles, de la note et des contenus
 vendor/               GSAP 3.12.5 et canvas-confetti (copies locales, pas de CDN)
 ```
 
-Seule la police Google Fonts (Unbounded, Space Grotesk) est chargée à distance ; hors ligne, des polices système prennent le relais.
+Seule la police Google Fonts (Unbounded, Space Grotesk) est chargée à distance ; si elle n'est pas disponible, des polices système prennent le relais.
+
+### Jouer sans réseau
+
+Après une première visite en ligne, `sw.js` garde une copie de l'appli sur le téléphone. Avec du réseau, la dernière version est toujours chargée ;
+la copie ne sert que si le réseau manque ou met plus de 3 secondes à répondre. La liste des fichiers est lue dans `index.html` : rien à tenir à jour.
+Cela fonctionne sur le site (ou avec `npm start`), pas en ouvrant `index.html` par double-clic.
+
+### Écran allumé
+
+Pendant une partie, l'appli demande au téléphone de ne pas se mettre en veille, et le laisse faire après la victoire.
+Il faut iOS 16.4 ou plus (18.4 si l'appli est installée sur l'écran d'accueil) ; sinon la veille reste normale.
 
 ### Où modifier quoi ?
 
@@ -69,6 +84,8 @@ Le son WebAudio est coupé si le commutateur « silencieux » de l'iPhone est ac
 
 ## Règles implémentées
 
+- **Ordre de jeu** : à la création, chaque joueur se déplace en le faisant glisser par son numéro (ou avec les flèches du clavier).
+  « Tirer au sort qui commence » fait tourner la liste sans la mélanger : chacun garde ses voisins de table.
 - **Ouverture** : le premier score d'un joueur doit être d'au moins 500 en un seul tour, sinon le tour compte 0 (message + son d'erreur).
   Une fois ouvert, un joueur le reste : s'il est ramené à 0 par une rétrogradation, il peut remarquer n'importe quel score (l'annulation du coup d'ouverture lui retire l'ouverture).
 - **Égalité / rétrogradation** : si un joueur arrive exactement au total d'un autre joueur (hors 0), l'autre redescend à son total d'avant son dernier tour marqué

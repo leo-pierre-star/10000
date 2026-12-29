@@ -17,6 +17,7 @@
   const { animateNewDangers, animateTurn, maybeShowRandomBanner } = App.turnAnimations;
   const { animateTurnEntryIn, initTurnEntry, resetTurnEntry, syncTurnEntry } = App.turnEntry;
   const { hideWinScreen, showWinScreen } = App.winScreen;
+  const { keepScreenOn } = App.wakeLock;
 
   const screen = byId('screen-board');
   let game = null;
@@ -43,6 +44,7 @@
   function setGame(newGame) {
     game = newGame;
     saveGame(game);
+    keepScreenOn(!game.winner);
   }
 
   /* Coupe les animations en cours et affiche tout de suite leur état final. */
@@ -181,6 +183,7 @@
 
   function hideBoardScreen() {
     screen.hidden = true;
+    keepScreenOn(false);
     hideWinScreen();
     closeStatsPanel();
     closeConfirmDialog();

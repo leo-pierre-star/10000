@@ -4,6 +4,7 @@ import '../js/format.js';
 import '../js/random.js';
 import '../js/storage.js';
 import '../js/game/rules.js';
+import '../js/game/player-order.js';
 import '../js/game/threats.js';
 import '../js/game/stats.js';
 import '../js/game/rating.js';

@@ -53,6 +53,7 @@
         <ul class="player-inputs" id="player-inputs"></ul>
         <p class="form-error" id="setup-error" role="alert"></p>
         <button type="button" class="btn btn-ghost" id="btn-add"><span aria-hidden="true">＋</span> Ajouter un joueur</button>
+        <button type="button" class="btn btn-link dark" id="btn-draw">Tirer au sort qui commence</button>
         <button type="submit" class="btn btn-go" id="btn-start"><span>C'est parti</span></button>
       </form>
       <p class="rules-hint">Premier à <b>10 000 pile</b> · ouverture à <b>500</b> · égalité = <b>rétrogradation</b></p>
@@ -193,7 +194,10 @@
   <script src="js/random.js"></script>
   <script src="js/dom.js"></script>
   <script src="js/storage.js"></script>
+  <script src="js/wake-lock.js"></script>
+  <script src="js/offline.js"></script>
   <script src="js/game/rules.js"></script>
+  <script src="js/game/player-order.js"></script>
   <script src="js/game/threats.js"></script>
   <script src="js/game/stats.js"></script>
   <script src="js/game/rating.js"></script>
@@ -215,6 +219,7 @@
   <script src="js/ui/confirm-dialog.js"></script>
   <script src="js/ui/countdown.js"></script>
   <script src="js/ui/stats-panel.js"></script>
+  <script src="js/ui/drag-sort.js"></script>
   <script src="js/ui/setup-screen.js"></script>
   <script src="js/ui/player-cards.js"></script>
   <script src="js/ui/turn-entry.js"></script>

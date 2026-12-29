@@ -1,5 +1,15 @@
 /* Textes affichés pendant les animations. */
 (() => {
+  /* Tirage au sort : {name} commence la partie. */
+  const DRAW_TITLE = 'Les dés ont parlé !';
+  const DRAW_LINES = [
+    '{name} commence. Les autres peuvent déjà râler.',
+    '{name} ouvre le bal !',
+    'À {name} l’honneur… et la pression.',
+    '{name} commence. Non, on ne retire pas.',
+    'Le hasard a un faible pour {name} !',
+  ];
+
   /* Une main vide isolée. */
   const EMPTY_HAND_WORDS = ['ZILCH !', 'AÏE !', 'RIEN !'];
 
@@ -41,5 +51,7 @@
     '{thief} remet {victim} à sa place !',
   ];
 
-  App.phrases = { EMPTY_HAND_WORDS, FIRST_BANNER, BANNERS, MILESTONE_TEXTS, DEMOTION_TITLES, DEMOTION_LINES };
+  App.phrases = {
+    DRAW_TITLE, DRAW_LINES, EMPTY_HAND_WORDS, FIRST_BANNER, BANNERS, MILESTONE_TEXTS, DEMOTION_TITLES, DEMOTION_LINES,
+  };
 })();

@@ -2,10 +2,16 @@
 (() => {
   const { sounds } = App;
   const { byId, createElement, splitLetters } = App.dom;
+  const { confettiFrom } = App.confetti;
+  const { PALETTE } = App.colors;
+  const { DRAW_TITLE, DRAW_LINES } = App.phrases;
+  const { makeDraggable } = App.dragSort;
   const { isReducedMotion, vibrate } = App.motion;
-  const { track } = App.scheduler;
+  const { track, wait } = App.scheduler;
+  const { showToast } = App.texts;
+  const { moveItem, startFrom } = App.playerOrder;
   const { MAX_PLAYERS, MIN_PLAYERS, NAME_MAX_LENGTH, validateNames } = App.rules;
-  const { randomBetween } = App.random;
+  const { pickRandom, randomBetween } = App.random;
   const { loadHistory, loadNames, saveNames } = App.storage;
   const { openHistoryPanel } = App.statsPanel;
 
@@ -17,7 +23,7 @@
   const tagline = byId('tagline');
   const rulesHint = screen.querySelector('.rules-hint');
 
-  let rows = []; // une ligne par joueur : { item, number, input, removeButton }
+  let rows = []; // une ligne par joueur : { item, handle, number, input, removeButton }
   let idleTweens = [];
   let onStart = null;
 
@@ -51,12 +57,13 @@
     return rows.map(({ input }) => input.value);
   }
 
-  /* Numéros, libellés et boutons, après un ajout ou une suppression. */
+  /* Numéros, libellés et boutons, après un ajout, une suppression ou un changement d'ordre. */
   function refreshRows() {
     byId('player-count').textContent = `${rows.length}/${MAX_PLAYERS}`;
     byId('btn-add').disabled = rows.length >= MAX_PLAYERS;
-    rows.forEach(({ number, input, removeButton }, i) => {
+    rows.forEach(({ handle, number, input, removeButton }, i) => {
       number.textContent = i + 1;
+      handle.setAttribute('aria-label', `Déplacer le joueur ${i + 1} (flèches haut et bas)`);
       input.placeholder = `Joueur ${i + 1}`;
       input.setAttribute('aria-label', `Nom du joueur ${i + 1}`);
       removeButton.disabled = rows.length <= MIN_PLAYERS;
@@ -80,13 +87,17 @@
   function addRow(name = '') {
     const item = createElement('li', 'player-row');
     item.innerHTML = `
-      <span class="num" aria-hidden="true"></span>
+      <button type="button" class="row-grip" title="Glisser pour changer l'ordre">
+        <svg viewBox="0 0 8 20" aria-hidden="true"><path d="M2 4h0M6 4h0M2 10h0M6 10h0M2 16h0M6 16h0"/></svg>
+        <span class="num" aria-hidden="true"></span>
+      </button>
       <input type="text" maxlength="${NAME_MAX_LENGTH}" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next">
       <button type="button" class="row-del" title="Supprimer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>`;
     const row = {
       item,
+      handle: item.querySelector('.row-grip'),
       number: item.querySelector('.num'),
       input: item.querySelector('input'),
       removeButton: item.querySelector('.row-del'),
@@ -106,6 +117,17 @@
       }
     });
     row.removeButton.addEventListener('click', () => removeRow(row));
+    row.handle.addEventListener('keydown', (event) => moveWithArrows(event, row));
+    makeDraggable({
+      handle: row.handle,
+      item,
+      getItems: () => rows.map((other) => other.item),
+      onSlotChange: (position) => {
+        sounds.tap(position);
+        vibrate(8);
+      },
+      onDrop: (from, to) => reorderRows(moveItem(rows, from, to)),
+    });
 
     rows.push(row);
     list.append(item);
@@ -141,6 +163,72 @@
   function wobble(element) {
     if (!isReducedMotion()) gsap.fromTo(element, { x: -10 }, { x: 0, duration: 0.5, ease: 'elastic.out(1, 0.25)' });
   }
+
+  /* ---------- Ordre des joueurs ---------- */
+
+  /* Range les lignes dans un nouvel ordre ; chacune glisse de sa place actuelle à l'écran vers la nouvelle. */
+  function reorderRows(newRows) {
+    const items = newRows.map(({ item }) => item);
+    const topOf = (item) => item.getBoundingClientRect().top;
+    const oldTops = items.map(topOf);
+
+    gsap.killTweensOf(items);
+    gsap.set(items, { clearProps: 'transform,opacity' });
+    rows = newRows;
+    list.append(...items);
+    refreshRows();
+    onNamesChanged();
+
+    if (isReducedMotion()) return;
+    const shifts = items.map((item, i) => oldTops[i] - topOf(item));
+    gsap.from(items, { y: (i) => shifts[i], duration: 0.45, ease: 'back.out(1.4)', clearProps: 'transform' });
+  }
+
+  function moveWithArrows(event, row) {
+    const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const from = rows.indexOf(row);
+    const to = from + step;
+    if (!rows[to]) return;
+    sounds.tap(to);
+    reorderRows(moveItem(rows, from, to));
+    row.handle.focus(); // déplacer la ligne dans la page lui fait perdre le focus
+  }
+
+  /* Un projecteur saute de joueur en joueur, de plus en plus lentement, et s'arrête sur `winner`. */
+  async function animateDraw(winner) {
+    const jumps = Math.ceil(14 / rows.length) * rows.length + winner;
+    for (let jump = 0; jump <= jumps; jump++) {
+      const position = jump % rows.length;
+      rows.forEach(({ item }, i) => item.classList.toggle('spotlight', i === position));
+      sounds.tap(position);
+      vibrate(8);
+      await wait(0.05 + 0.3 * (jump / jumps) ** 4);
+    }
+  }
+
+  /* Tire au sort qui commence. Les joueurs gardent leurs voisins : la liste tourne, elle n'est pas mélangée. */
+  async function drawStarter() {
+    form.inert = true; // la liste ne doit pas changer pendant le tirage
+    const winner = Math.floor(Math.random() * rows.length);
+    const { item } = rows[winner];
+    if (!isReducedMotion()) await animateDraw(winner);
+
+    item.classList.add('spotlight');
+    reorderRows(startFrom(rows, winner));
+    sounds.points(2000);
+    vibrate([30, 40, 80]);
+    const name = validateNames(currentNames()).names[0];
+    showToast({ title: DRAW_TITLE, text: pickRandom(DRAW_LINES).replace('{name}', name), duration: 2.2 });
+    await wait(0.5);
+    confettiFrom(item, PALETTE, 50);
+    form.inert = false;
+    await wait(1.2);
+    item.classList.remove('spotlight');
+  }
+
+  /* ---------- Validation ---------- */
 
   function submit() {
     const { ok, names, duplicates, message } = markDuplicates();
@@ -205,6 +293,7 @@
     dice.append(createDie(5, 'd1'), createDie(1, 'd2'), createDie(6, 'd3'));
     screen.querySelectorAll('.logo-line').forEach((line) => splitLetters(line));
     byId('btn-add').addEventListener('click', onAddClick);
+    byId('btn-draw').addEventListener('click', drawStarter);
     byId('btn-history').addEventListener('click', openHistoryPanel);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
