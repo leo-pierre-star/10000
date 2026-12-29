@@ -124,8 +124,10 @@ export function milestoneScene(thousands, { name, card }) {
 
 /* ---------- Mains vides ---------- */
 
+const TUNE_DELAY = 0.4; // la chute se fait entendre avant la musique
+
 export function emptyHandScene(streak, { name, card }) {
-  sounds.emptyHand();
+  sounds.emptyHand(streak);
   vibrate(streak >= 3 ? [60, 40, 60, 40, 120] : 40);
   floatLabel(card, streak >= 2 ? `Main vide ×${streak}` : 'Zilch !', COLORS.cream);
 
@@ -137,6 +139,7 @@ export function emptyHandScene(streak, { name, card }) {
   }
 
   const message = fillTemplate(pickRandom(stage.messages), { name, count: streak });
+  later(TUNE_DELAY + 0.03 * streak, SAD_TUNES[stage.tune]);
   if (streak === 2) {
     showToast({ title: '2 mains vides d’affilée', text: message, tone: 'warn' });
     return wait(0.6);
@@ -145,7 +148,6 @@ export function emptyHandScene(streak, { name, card }) {
   // Plus la série est longue, plus l'écran s'assombrit, plus il pleut, plus la scène dure.
   const misery = Math.min(1, (streak - 3) / 15);
   const hold = 1 + 1.4 * misery;
-  later(0.3, SAD_TUNES[stage.tune]);
   gloom(0.35 + 0.45 * misery, hold);
   if (stage.emojis) rainEmojis(stage.emojis, Math.round(10 + 25 * misery));
   showToast({ title: stage.title, text: `${name} : ${streak} mains vides d’affilée`, tone: streak >= 4 ? 'danger' : 'warn' });

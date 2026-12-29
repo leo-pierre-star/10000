@@ -24,15 +24,16 @@ test('pas de note tant que la partie n’est pas finie', () => {
   assert.equal(rateGame(playAll(2, [500])), null);
 });
 
-test('réussite collective : 50 % de tours réussis donne la note maximale', () => {
-  assert.equal(teamSuccess(20, 40).value, 10);
+test('réussite collective : 50 % de tours réussis donne 7/10, 65 % la note maximale', () => {
+  assert.ok(Math.abs(teamSuccess(20, 40).value - 7) < 1e-9);
+  assert.equal(teamSuccess(26, 40).value, 10);
   assert.equal(teamSuccess(20, 40).detail, '50 % de tours réussis');
 });
 
 test('réussite collective : une partie courante (30 à 40 %) n’est ni à 0 ni au maximum', () => {
   [12, 16].forEach((scored) => {
     const { value } = teamSuccess(scored, 40);
-    assert.ok(value > 3 && value < 8, `${scored}/40 → ${value}`);
+    assert.ok(value >= 2.9 && value < 6, `${scored}/40 → ${value}`);
   });
 });
 

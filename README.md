@@ -79,9 +79,9 @@ Le son WebAudio est coupé si le commutateur « silencieux » de l'iPhone est ac
 - **Danger** : une carte s'illumine (jaune, orange, rouge) quand un adversaire est à moins de 1 000 points derrière elle ; un son d'alerte retentit quand l'écart devient serré.
 - **Statistiques** : bouton en haut (et sur l'écran de victoire) avec les records (roi de la main vide, pire série de mains vides, meilleur tour, maître de la rétrogradation, le plus rétrogradé, dépassements, ouvertures ratées) et un tableau par joueur.
 - **Note de la partie** (sur 10, à la victoire) : rythme 25 % (peu de tours par joueur), gros scores 25 % (meilleur tour et moyenne), suspense 20 % (le 2ᵉ termine près de 10 000),
-  rebondissements 15 % (rétrogradations), réussite collective 15 % (part de tours qui marquent des points : 15 % donne 0/10, 50 % donne 10/10).
+  rebondissements 15 % (rétrogradations), réussite collective 15 % (part de tours qui marquent des points : 15 % donne 0/10, 50 % donne 7/10, 65 % donne 10/10).
   Chaque partie terminée est gardée dans l'historique (50 dernières, en `localStorage`), consultable depuis l'écran de création ou les statistiques.
-- **Mains vides d'affilée** : à partir de 2, chaque série jusqu'à 19 a ses messages et (dès 3) sa musique, de plus en plus tristes et absurdes.
+- **Mains vides d'affilée** : à partir de 2, chaque série jusqu'à 19 a ses messages et sa musique, de plus en plus tristes et absurdes.
 - **Paliers** : à chaque millier franchi (1 000 à 9 000, même plusieurs en un tour), animation et son de plus en plus impressionnants.
 
 La partie est sauvegardée automatiquement dans `localStorage` ; « Nouvelle partie » demande confirmation.

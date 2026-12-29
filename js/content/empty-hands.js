@@ -3,7 +3,7 @@
  *
  * Chaque étape s'applique à partir de `from` mains vides de suite, jusqu'à l'étape suivante.
  *   title     nom de la catastrophe
- *   tune      musique, à choisir dans audio/sad-tunes.js (facultatif)
+ *   tune      musique, à choisir dans audio/sad-tunes.js
  *   emojis    ce qui tombe du ciel (facultatif)
  *   messages  un message tiré au hasard ; {name} = le joueur, {count} = la longueur de la série
  *
@@ -13,6 +13,7 @@ export const EMPTY_HAND_STAGES = [
   {
     from: 2,
     title: 'Aïe',
+    tune: 'sigh',
     messages: ['Aïe, deux mains vides de suite…', 'Ça commence mal, {name}.', 'Les dés ne t’aiment pas, {name}.'],
   },
   {

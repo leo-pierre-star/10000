@@ -13,8 +13,8 @@ const SCALES = {
   averageTurn: { worst: 250, best: 700 },
   runnerUpGap: { worst: 6000, best: 500 },
   stealsPerPlayer: { worst: 0, best: 1.5 },
-  // Même les bonnes tablées dépassent rarement 50 % de tours réussis : 50 % vaut donc déjà 10/10.
-  successRate: { worst: 0.15, best: 0.5 },
+  // Les tablées dépassent rarement 50 % de tours réussis : 50 % donne 7/10, et 10/10 reste un exploit.
+  successRate: { worst: 0.15, best: 0.65 },
 };
 
 const LABELS = [

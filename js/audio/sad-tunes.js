@@ -16,6 +16,11 @@ function trombone(notes, beat) {
 }
 
 export const SAD_TUNES = {
+  /* Deux notes résignées. */
+  sigh() {
+    playMelody([[64, 0.8], [60, 2]], { beat: 0.4, play: (note, at, duration) => violin(note, at, duration, 0.14) });
+  },
+
   trombone() { trombone([58, 57, 56], 0.42); },
 
   longTrombone() { trombone([60, 59, 58, 57, 56, 55], 0.36); },
