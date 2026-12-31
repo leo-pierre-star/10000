@@ -3,7 +3,7 @@
   const { sounds } = App;
   const { VICTORY_FINALE_AT, milestoneSound, victorySound } = App.celebrations;
   const { SAD_TUNES } = App.sadTunes;
-  const { stageForStreak } = App.emptyHands;
+  const { stageForStreak, tuneForStreak } = App.emptyHands;
   const { DEMOTION_LINES, DEMOTION_TITLES, EMPTY_HAND_WORDS, MILESTONE_TEXTS } = App.phrases;
   const { fillTemplate, formatNumber } = App.format;
   const { pickRandom, randomBetween } = App.random;
@@ -146,7 +146,7 @@
     // Plus la série est longue, plus l'écran s'assombrit, plus il pleut, plus la scène dure.
     const misery = Math.min(1, (streak - 3) / 15);
     const hold = 1 + 1.4 * misery;
-    SAD_TUNES[stage.tune]();
+    SAD_TUNES[tuneForStreak(streak)]();
     gloom(0.35 + 0.45 * misery, hold);
     if (stage.emojis) rainEmojis(stage.emojis, Math.round(10 + 25 * misery));
     showToast({ title: stage.title, text: `${name} : ${streak} mains vides d’affilée`, tone: streak >= 4 ? 'danger' : 'warn' });

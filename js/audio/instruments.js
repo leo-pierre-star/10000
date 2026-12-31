@@ -66,12 +66,6 @@
     tone({ ...common, type: 'square', volume: volume * 0.3, detune: 8 });
   }
 
-  function organ(note, at, duration, volume) {
-    const freq = noteToFreq(note);
-    [[0.5, 0.5], [1, 1], [2, 0.5], [3, 0.2]].forEach(([harmonic, level]) => {
-      tone({ freq: freq * harmonic, at, duration, type: 'triangle', volume: volume * level, attack: 0.02, hold: 0.85 });
-    });
-  }
 
   /* Piano feutré : la note s'éteint d'elle-même. */
   function piano(note, at, duration, volume) {
@@ -168,7 +162,6 @@
     horn,
     violin,
     accordion,
-    organ,
     piano,
     partyHorn,
     bell,

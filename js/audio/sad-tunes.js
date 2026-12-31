@@ -1,170 +1,36 @@
 /*
  * Petites mélodies tristes (mais drôles) pour les séries de mains vides : toujours un air, jamais un bruitage.
- * Deux secondes environ suffisent pour reconnaître l'air ; seul le désespoir final prend son temps.
- * Les airs connus sont tous dans le domaine public.
- * Le choix de la musique selon la longueur de la série se fait dans content/empty-hands.js.
+ * Elles sont courtes, sauf le désespoir final. Le choix selon la longueur de la série se fait dans content/empty-hands.js.
  */
 (() => {
-  const { bell, brass, chord, horn, organ, piano, playMelody, thump, violin } = App.instruments;
+  const { brass, piano, playMelody, violin } = App.instruments;
   const { noteToFreq, tone } = App.synth;
 
-  /* « Wah wah wah waaah », avec une longue plainte à la fin. */
-  function trombone(notes, beat) {
-    notes.forEach((note, i) => brass(note, i * beat, beat * 0.95, 0.22));
-    const last = notes.at(-1) - 1;
-    tone({
-      freq: noteToFreq(last), toFreq: noteToFreq(last - 3), at: notes.length * beat, duration: 1.2,
-      volume: 0.25, type: 'sawtooth', lowpass: 900, toLowpass: 300, vibrato: { rate: 6, depth: 40 },
-    });
-  }
-
   const SAD_TUNES = {
-    trombone() { trombone([58, 57, 56], 0.42); },
-
-    longTrombone() { trombone([60, 59, 58, 57], 0.27); },
-
-    violin() {
-      const lament = [[69, 1], [74, 0.5], [72, 1], [69, 2.5]];
-      playMelody(lament, { beat: 0.42, play: (note, at, duration) => violin(note, at, duration, 0.13) });
-    },
-
-    /* « Ah ! vous dirai-je, maman » en mineur : la comptine tombe goutte à goutte. */
-    rainyNurseryRhyme() {
-      const melody = [[72, 1], [72, 1], [79, 1], [79, 1], [80, 1], [80, 1], [79, 2]];
-      playMelody(melody, { beat: 0.24, play: (note, at) => piano(note, at, 0.9, 0.22) });
-      [48, 51, 53, 51].forEach((note, i) => piano(note, i * 0.48, 1, 0.16));
-    },
-
-    /* « Frère Jacques » en mineur, très endormi (comme dans la 1re symphonie de Mahler). */
-    sleepyFrereJacques() {
-      const melody = [[62, 1], [64, 1], [65, 1], [62, 1], [65, 1], [67, 1], [69, 2.5]];
-      playMelody(melody, { beat: 0.27, play: (note, at, duration) => horn(note, at, duration * 0.95, 0.2) });
-    },
-
-    /* Marche funèbre de Chopin (1839, domaine public). */
-    funeralMarch() {
-      const march = [[58, 1], [58, 0.75], [58, 0.25], [58, 2]];
-      playMelody(march, {
-        beat: 0.5,
-        play(note, at, duration) {
-          brass(note - 12, at, duration * 0.9, 0.2);
-          tone({ freq: noteToFreq(note), at, duration, volume: 0.12, type: 'triangle' });
-        },
-      });
-      for (let i = 0; i < 4; i++) thump(i * 0.5, 0.35);
-    },
-
-    /* Le destin frappe à la porte : 5e symphonie de Beethoven (1808). */
-    fate() {
-      const motif = [[67, 1], [67, 1], [67, 1], [63, 7]];
-      playMelody(motif, {
-        beat: 0.2,
-        play(note, at, duration) {
-          [note, note - 12].forEach((voice) => brass(voice, at, duration * 0.9, 0.18));
-          violin(note + 12, at, duration * 0.9, 0.06);
-        },
+    /* « Wah wah wah waaah ». */
+    trombone() {
+      [58, 57, 56].forEach((note, i) => brass(note, i * 0.42, 0.4, 0.22));
+      tone({
+        freq: noteToFreq(55), toFreq: noteToFreq(52), at: 1.26, duration: 1.2, volume: 0.25,
+        type: 'sawtooth', lowpass: 900, toLowpass: 300, vibrato: { rate: 6, depth: 40 },
       });
     },
 
-    /* « Sonate au clair de lune » de Beethoven (1801). */
-    moonlight() {
-      const triplets = [[56, 61, 64], [56, 61, 64], [57, 61, 64], [56, 60, 66]];
-      const step = 0.13;
-      const bass = [[49, 0], [45, 6], [44, 9]]; // [note, position en croches]
-      triplets.flat().forEach((note, i) => piano(note, i * step, 0.9, 0.2));
-      bass.forEach(([note, position]) => [note, note + 12].forEach((voice) => piano(voice, position * step, 1.2, 0.14)));
-      [49, 61, 64, 68].forEach((note) => piano(note, 12 * step, 1.6, 0.17));
+    /* Violon pleurnichard, sur une basse qui claudique. */
+    whinyViolin() {
+      const beat = 0.4;
+      const melody = [[67, 0.75], [70, 0.25], [69, 0.5], [67, 0.5], [66, 0.5], [67, 0.5], [62, 2]];
+      playMelody(melody, { beat, play: (note, at, duration) => violin(note, at, duration, 0.14) });
+      [55, 62, 50, 55].forEach((note, i) => piano(note, i * beat, 0.35, 0.24));
     },
 
-    /* L'air du charmeur de serpents, joué à la flûte. */
-    snakeCharmer() {
-      const melody = [
-        [69, 0.5], [71, 0.5], [72, 0.5], [71, 0.5], [69, 1], [null, 1],
-        [69, 0.5], [71, 0.5], [72, 0.5], [76, 0.5], [71, 0.5], [72, 0.5], [69, 1.5],
-      ];
-      playMelody(melody, {
-        beat: 0.3,
-        play: (note, at, duration) => tone({
-          freq: noteToFreq(note), at, duration, type: 'triangle', volume: 0.24, attack: 0.03, hold: 0.7, vibrato: { rate: 6, depth: 30 },
-        }),
-      });
-      for (let i = 0; i < 8; i++) chord([45, 52, 57], i * 0.3, 0.2, 0.16);
-    },
-
-    /* « Au clair de la lune » sur une boîte à musique qui ralentit et se désaccorde. */
-    brokenMusicBox() {
-      let at = 0;
-      [72, 72, 72, 74, 76, 74].forEach((note, i) => {
-        bell(noteToFreq(note - 0.1 * i), at, 0.2, 0.8);
-        at += 0.19 + 0.05 * i;
-      });
-    },
-
-    /* Toccata en ré mineur attribuée à Bach (domaine public). */
-    toccata() {
-      const opening = [
-        [69, 0.1], [67, 0.1], [69, 0.6], [null, 0.15],
-        [67, 0.1], [65, 0.1], [64, 0.1], [62, 0.1], [61, 0.3], [62, 0.7],
-      ];
-      playMelody(opening, {
-        beat: 1,
-        play(note, at, duration) {
-          organ(note, at, duration, 0.13);
-          organ(note - 12, at, duration, 0.13);
-        },
-      });
-    },
-
-    gameOver() {
-      [72, 68, 65, 62, 60, 56, 53, 50].forEach((note, i) => {
-        tone({ freq: noteToFreq(note), at: i * 0.2, duration: 0.18, volume: 0.13, type: 'square', lowpass: 2000, hold: 0.8 });
-      });
-      tone({ freq: 146, toFreq: 40, at: 1.7, duration: 1.1, volume: 0.18, type: 'square', lowpass: 1200 });
-    },
-
-    /* « La Lettre à Élise » de Beethoven (1810) en musique d'attente téléphonique. */
-    holdMusic() {
-      const melody = [[76, 1], [75, 1], [76, 1], [75, 1], [76, 1], [71, 1], [74, 1], [72, 1], [69, 4]];
-      playMelody(melody, {
-        beat: 0.17,
-        play: (note, at, duration) => tone({
-          freq: noteToFreq(note), at, duration, type: 'square', volume: 0.12, attack: 0.01, hold: 0.7, lowpass: 1600,
-        }),
-      });
-    },
-
-    /* Thème du « Lac des cygnes » de Tchaïkovski (1877). */
-    swanSong() {
-      const melody = [[78, 2], [71, 0.5], [73, 0.5], [74, 0.5], [76, 0.5], [78, 2.5]];
-      playMelody(melody, { beat: 0.36, play: (note, at, duration) => violin(note, at, duration, 0.14) });
-      [0, 2, 4].forEach((position) => chord([47, 59, 62, 66], position * 0.36, 0.8, 0.14));
-    },
-
-    /* « Dies irae » (chant grégorien des morts), chanté par un fantôme. */
-    ghostlyDiesIrae() {
-      const chant = [[72, 1], [71, 1], [72, 1], [69, 2.5]];
-      playMelody(chant, {
-        beat: 0.42,
-        play(note, at, duration) {
-          const voice = { at, duration: duration * 1.1, attack: 0.08, hold: 0.7, vibrato: { rate: 6, depth: 45 } };
-          tone({ ...voice, freq: noteToFreq(note), volume: 0.2 });
-          tone({ ...voice, freq: noteToFreq(note - 12), volume: 0.12, type: 'triangle' });
-        },
-      });
-    },
-
-    /* « L'Hymne à la joie » de Beethoven (1824), par une fanfare qui joue de plus en plus faux. */
-    offKeyOdeToJoy() {
-      const melody = [[64, 1], [64, 1], [65, 1], [67, 1], [67, 1], [65, 1], [64, 1], [62, 2.5]];
-      const beat = 0.24;
-      playMelody(melody, {
-        beat,
-        play(note, at, duration) {
-          const drift = 0.1 * (at / beat); // en demi-tons
-          brass(note, at, duration * 0.9, 0.2);
-          brass(note - drift, at, duration * 0.9, 0.16);
-        },
-      });
+    /* Piano solitaire qui descend une gamme mineure, de plus en plus lentement. */
+    lonelyPiano() {
+      const melody = [[74, 1], [72, 1], [70, 1], [69, 1.2], [67, 1.3], [64, 1.6], [65, 4]];
+      const beat = 0.26;
+      const end = playMelody(melody, { beat, play: (note, at) => piano(note, at, 1.2, 0.3) });
+      [[50, 57], [46, 53], [45, 52]].forEach((chord, i) => chord.forEach((note) => piano(note, i * 2 * beat, 1.2, 0.18)));
+      [50, 57, 62].forEach((note) => piano(note, end - 4 * beat, 1.4, 0.18));
     },
 
     /* Grand désespoir de cinéma : piano mélancolique en la mineur, puis violon éploré. */
