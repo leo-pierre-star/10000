@@ -60,12 +60,18 @@
     tone({ ...common, type: 'triangle', volume: volume * 0.6 });
   }
 
+  function clarinet(note, at, duration, volume) {
+    tone({
+      freq: noteToFreq(note), at, duration, type: 'square', volume, lowpass: 1300,
+      attack: 0.03, hold: 0.75, vibrato: { rate: 5, depth: 20 },
+    });
+  }
+
   function accordion(note, at, duration, volume) {
     const common = { freq: noteToFreq(note), at, duration: duration * 0.95, attack: 0.015, hold: 0.75, lowpass: 2400 };
     tone({ ...common, type: 'sawtooth', volume: volume * 0.5, detune: -8 });
     tone({ ...common, type: 'square', volume: volume * 0.3, detune: 8 });
   }
-
 
   /* Piano feutré : la note s'éteint d'elle-même. */
   function piano(note, at, duration, volume) {
@@ -161,6 +167,7 @@
     brass,
     horn,
     violin,
+    clarinet,
     accordion,
     piano,
     partyHorn,

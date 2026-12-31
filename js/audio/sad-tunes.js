@@ -3,7 +3,7 @@
  * Elles sont courtes, sauf le désespoir final. Le choix selon la longueur de la série se fait dans content/empty-hands.js.
  */
 (() => {
-  const { brass, piano, playMelody, violin } = App.instruments;
+  const { brass, clarinet, piano, playMelody, violin } = App.instruments;
   const { noteToFreq, tone } = App.synth;
 
   const SAD_TUNES = {
@@ -16,12 +16,12 @@
       });
     },
 
-    /* Violon pleurnichard, sur une basse qui claudique. */
-    whinyViolin() {
-      const beat = 0.4;
-      const melody = [[67, 0.75], [70, 0.25], [69, 0.5], [67, 0.5], [66, 0.5], [67, 0.5], [62, 2]];
-      playMelody(melody, { beat, play: (note, at, duration) => violin(note, at, duration, 0.14) });
-      [55, 62, 50, 55].forEach((note, i) => piano(note, i * beat, 0.35, 0.24));
+    /* Clarinette qui dégringole demi-ton par demi-ton, sur un piano qui claudique. */
+    tumblingClarinet() {
+      const beat = 0.26;
+      const melody = [[72, 1], [71, 1], [70, 1], [69, 1], [68, 1], [67, 3.5]];
+      playMelody(melody, { beat, play: (note, at, duration) => clarinet(note, at, duration, 0.16) });
+      [48, 55, 60, 53, 56, 48, 55].forEach((note, i) => piano(note, i * beat, 0.4, 0.2));
     },
 
     /* Piano solitaire qui descend une gamme mineure, de plus en plus lentement. */
