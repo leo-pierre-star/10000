@@ -21,8 +21,8 @@
   }
 
   /* De temps en temps, un bandeau d'ambiance après un score sans autre animation. */
-  function maybeShowRandomBanner({ type, steals, milestones }) {
-    const isPlainScore = type === 'score' && !steals.length && !milestones.length;
+  function maybeShowRandomBanner({ type, steals, milestone }) {
+    const isPlainScore = type === 'score' && !steals.length && !milestone;
     if (isPlainScore && Math.random() < RANDOM_BANNER_CHANCE) enqueue(() => showRandomBanner());
   }
 
@@ -49,14 +49,15 @@
   }
 
   function animateScore(game, result) {
-    const { playerId, steals, milestones } = result;
+    const { playerId, steals, milestone } = result;
     const player = findPlayer(game, playerId);
     enqueue(() => animatePoints(result));
     steals.forEach((steal) => enqueue(() => animateSteal(game, playerId, steal)));
-    milestones.forEach((thousands) => enqueue(() => {
+    if (!milestone) return;
+    enqueue(() => {
       scrollToCard(playerId);
-      return milestoneScene(thousands, { name: player.name, card: getCardElement(playerId) });
-    }));
+      return milestoneScene(milestone, { name: player.name, card: getCardElement(playerId) });
+    });
   }
 
   function animateWin(game, result) {

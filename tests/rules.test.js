@@ -72,9 +72,9 @@ test('victoire : 10 000 pile arrête la partie', () => {
   assert.equal(playTurn(game, 500).result, null);
 });
 
-test('paliers : tous les milliers franchis en un tour sont signalés, sauf 10 000', () => {
-  assert.deepEqual(playTurn(createGame(['A', 'B']), 3200).result.milestones, [1, 2, 3]);
-  assert.deepEqual(playTurn(playAll(2, [9800, 0]), 200).result.milestones, []);
+test('paliers : seul le dernier millier franchi en un tour est signalé, sauf 10 000', () => {
+  assert.deepEqual(playTurn(createGame(['A', 'B']), 3200).result.milestone, 3);
+  assert.deepEqual(playTurn(playAll(2, [9800, 0]), 200).result.milestone, null);
 });
 
 test('annulation : on retrouve exactement la partie précédente', () => {

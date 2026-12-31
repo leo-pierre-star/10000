@@ -3,7 +3,7 @@
  *
  * Chaque étape s'applique à partir de `from` mains vides de suite, jusqu'à l'étape suivante.
  *   title     nom de la catastrophe
- *   tune      musique, à choisir dans audio/sad-tunes.js
+ *   tune      musique, à choisir dans audio/sad-tunes.js (facultatif)
  *   emojis    ce qui tombe du ciel (facultatif)
  *   messages  un message tiré au hasard ; {name} = le joueur, {count} = la longueur de la série
  *
@@ -14,7 +14,6 @@
     {
       from: 2,
       title: 'Aïe',
-      tune: 'sigh',
       messages: ['Aïe, deux mains vides de suite…', 'Ça commence mal, {name}.', 'Les dés ne t’aiment pas, {name}.'],
     },
     {
@@ -40,16 +39,16 @@
     {
       from: 6,
       title: 'Avis de tempête',
-      tune: 'storm',
+      tune: 'rainyNurseryRhyme',
       emojis: ['🌧️', '💧', '⚡'],
       messages: ['Un nuage s’est installé au-dessus de {name}.', 'Météo : risque de zéro toute la soirée.', '{name}, prends un parapluie.'],
     },
     {
       from: 7,
-      title: 'Silence gênant',
-      tune: 'crickets',
-      emojis: ['🦗'],
-      messages: ['…', 'Plus personne n’ose regarder {name}.', 'Quelqu’un veut dire quelque chose ? Non ?'],
+      title: 'Dormez-vous ?',
+      tune: 'sleepyFrereJacques',
+      emojis: ['😴', '💤'],
+      messages: ['Les dés de {name} font la sieste.', 'Quelqu’un peut réveiller la chance de {name} ?', 'Sonnez les matines, {name} dort encore.'],
     },
     {
       from: 8,
@@ -60,23 +59,23 @@
     },
     {
       from: 9,
-      title: 'On le perd !',
-      tune: 'flatline',
-      emojis: ['💔', '🚑'],
-      messages: ['Le score de {name} ne répond plus.', 'Heure du dernier point : il y a très longtemps.', 'Un médecin dans la salle ? {name} n’a plus de pouls.'],
+      title: 'Coup du destin',
+      tune: 'fate',
+      emojis: ['🎼', '💔'],
+      messages: ['Pom pom pom pooom.', 'Le destin frappe à la porte de {name}. Neuf fois.', 'Même Beethoven aurait préféré ne pas entendre ça.'],
     },
     {
       from: 10,
       title: 'Deuil national',
-      tune: 'deathKnell',
+      tune: 'moonlight',
       emojis: ['🖤', '🕯️'],
       messages: ['10 zéros : il en faut 4 pour gagner, {name} exagère.', 'Une minute de silence pour {name}.', 'Les drapeaux sont en berne.'],
     },
     {
       from: 11,
       title: 'Traversée du désert',
-      tune: 'desertWind',
-      emojis: ['🌵', '🐪'],
+      tune: 'snakeCharmer',
+      emojis: ['🌵', '🐪', '🐍'],
       messages: ['{name} n’a pas vu un point depuis des jours.', 'Le prochain score ? Sûrement un mirage.', 'Même le chameau a abandonné {name}.'],
     },
     {
@@ -103,28 +102,28 @@
     {
       from: 15,
       title: 'Abonnés absents',
-      tune: 'busyTone',
+      tune: 'holdMusic',
       emojis: ['📵', '☎️'],
-      messages: ['La chance de {name} n’est pas joignable.', 'Toutes nos lignes de points sont occupées.', 'Laissez un message après le zéro.'],
+      messages: ['La chance de {name} n’est pas joignable.', 'Toutes nos lignes de points sont occupées.', 'Merci de patienter, un point va vous répondre.'],
     },
     {
       from: 16,
-      title: 'Naufrage',
-      tune: 'sinkingShip',
-      emojis: ['🚢', '🧊', '🌊'],
-      messages: ['Les dés et les joueurs d’abord !', 'L’orchestre continue de jouer pour {name}.', '{name} coule, mais avec élégance.'],
+      title: 'Chant du cygne',
+      tune: 'swanSong',
+      emojis: ['🦢', '🪶', '🌊'],
+      messages: ['Le dernier ballet de {name}.', 'L’orchestre continue de jouer pour {name}.', '{name} coule, mais avec élégance.'],
     },
     {
       from: 17,
       title: 'Fantôme',
-      tune: 'ghost',
+      tune: 'ghostlyDiesIrae',
       emojis: ['👻'],
       messages: ['{name} hante désormais cette partie.', 'Il paraît qu’on entend encore ses dés rouler la nuit…', 'Esprit de {name}, es-tu là ? Un point pour oui. Ah.'],
     },
     {
       from: 18,
       title: 'Chapeau l’artiste',
-      tune: 'offKeyFanfare',
+      tune: 'offKeyOdeToJoy',
       emojis: ['🏅', '🤡', '👏'],
       messages: ['18 ! On n’est même plus tristes, on admire.', 'Un musée a appelé pour récupérer les dés de {name}.', 'Mesdames et messieurs, {name} : le génie du néant.'],
     },

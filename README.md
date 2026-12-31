@@ -98,8 +98,8 @@ Le son WebAudio est coupé si le commutateur « silencieux » de l'iPhone est ac
 - **Note de la partie** (sur 10, à la victoire) : rythme 25 % (peu de tours par joueur), gros scores 25 % (meilleur tour et moyenne), suspense 20 % (le 2ᵉ termine près de 10 000),
   rebondissements 15 % (rétrogradations), réussite collective 15 % (part de tours qui marquent des points : 15 % donne 0/10, 50 % donne 7/10, 65 % donne 10/10).
   Chaque partie terminée est gardée dans l'historique (50 dernières, en `localStorage`), consultable depuis l'écran de création ou les statistiques.
-- **Mains vides d'affilée** : à partir de 2, chaque série jusqu'à 19 a ses messages et sa musique, de plus en plus tristes et absurdes.
-- **Paliers** : à chaque millier franchi (1 000 à 9 000, même plusieurs en un tour), animation et son de plus en plus impressionnants.
+- **Mains vides d'affilée** : à partir de 2, chaque série jusqu'à 19 a ses messages et, dès 3, sa petite mélodie (les deux premières mains vides sont muettes), de plus en plus tristes et absurdes.
+- **Paliers** : à chaque millier franchi (1 000 à 9 000, seul le dernier compte si un tour en franchit plusieurs), animation et son de plus en plus impressionnants.
 
 La partie est sauvegardée automatiquement dans `localStorage` ; « Nouvelle partie » demande confirmation.
 `prefers-reduced-motion` réduit les animations lourdes (secousses, confettis, pulsations, dérive du fond).

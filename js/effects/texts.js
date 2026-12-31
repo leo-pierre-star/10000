@@ -79,7 +79,7 @@
   ];
 
   /* Bandeaux de couleur, un par texte, qui traversent l'écran. */
-  function showBanner(lines, { hold, maxWidth, top = randomBetween(18, 48) }) {
+  function showBanner(lines, { hold, maxWidth, top = randomBetween(18, 48), silent = false }) {
     const size = Math.min(maxWidth, 92 / (longestLength(lines) * 0.88));
     const firstStyle = Math.floor(randomBetween(0, BAND_STYLES.length));
 
@@ -105,7 +105,7 @@
       timeline.fromTo(bands.map((band) => band.firstChild), { x: -60 }, { x: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, 0);
     }
     timeline.to(bands, { clipPath: 'inset(0 0% 0 100%)', duration: adaptDuration(0.4), stagger: 0.1, ease: 'power3.in' }, `+=${hold}`);
-    whoosh();
+    if (!silent) whoosh();
     return track(timeline);
   }
 

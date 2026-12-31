@@ -8,7 +8,7 @@
   const { pointsAtRisk } = App.threats;
 
   /* Scores présélectionnés : deux rangées de cinq. */
-  const SHORTCUTS = [200, 300, 400, 500, 600, 1000, 1100, 1700, 1800, 2000];
+  const SHORTCUTS = [200, 300, 400, 500, 700, 1000, 1100, 1700, 1800, 2000];
   const BIG_SCORE = 1000; // à partir de ce score, le bouton est orange
 
   const panel = byId('entry');
