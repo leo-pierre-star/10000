@@ -133,11 +133,10 @@
     });
   }
 
-  /* Milliers franchis entre deux totaux, de 1 à 9 (10 000 est une victoire, pas un palier). */
-  function crossedMilestones(before, after) {
-    const milestones = [];
-    for (let k = Math.floor(before / 1000) + 1; k <= Math.floor(after / 1000) && k <= 9; k++) milestones.push(k);
-    return milestones;
+  /* Dernier millier franchi entre deux totaux, de 1 à 9, ou null (10 000 est une victoire, pas un palier). */
+  function crossedMilestone(before, after) {
+    const thousands = Math.min(9, Math.floor(after / 1000));
+    return thousands > Math.floor(before / 1000) ? thousands : null;
   }
 
   /*
@@ -170,7 +169,7 @@
         type: isWin ? 'win' : kind,
         playerId: player.id,
         points, before, after, steals,
-        milestones: crossedMilestones(before, after),
+        milestone: crossedMilestone(before, after),
       },
     };
   }

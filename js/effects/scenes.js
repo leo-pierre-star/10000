@@ -3,7 +3,7 @@
   const { sounds } = App;
   const { VICTORY_FINALE_AT, milestoneSound, victorySound } = App.celebrations;
   const { SAD_TUNES } = App.sadTunes;
-  const { stageForStreak } = App.emptyHands;
+  const { stageForStreak, tuneForStreak } = App.emptyHands;
   const { DEMOTION_LINES, DEMOTION_TITLES, EMPTY_HAND_WORDS, MILESTONE_TEXTS } = App.phrases;
   const { fillTemplate, formatNumber } = App.format;
   const { pickRandom, randomBetween } = App.random;
@@ -27,7 +27,7 @@
       play(card, title) {
         flash(COLORS.gold, 0.28, 0.5);
         burst(card, { count: 14 });
-        title({ hold: 0.5, maxWidth: 22 });
+        title({ hold: 0.5, maxWidth: 22, silent: true });
       },
     },
     2: {
@@ -125,22 +125,19 @@
 
   /* ---------- Mains vides ---------- */
 
-  const TUNE_DELAY = 0.4; // la chute se fait entendre avant la musique
-
+  /* Les deux premières mains vides sont muettes : la musique commence à la troisième. */
   function emptyHandScene(streak, { name, card }) {
-    sounds.emptyHand(streak);
     vibrate(streak >= 3 ? [60, 40, 60, 40, 120] : 40);
     floatLabel(card, streak >= 2 ? `Main vide ×${streak}` : 'Zilch !', COLORS.cream);
 
     const stage = stageForStreak(streak);
     if (!stage) {
       return Math.random() < 0.4
-        ? showBanner([pickRandom(EMPTY_HAND_WORDS)], { hold: 0.5, maxWidth: 22 })
+        ? showBanner([pickRandom(EMPTY_HAND_WORDS)], { hold: 0.5, maxWidth: 22, silent: true })
         : wait(0.5);
     }
 
     const message = fillTemplate(pickRandom(stage.messages), { name, count: streak });
-    later(TUNE_DELAY + 0.03 * streak, SAD_TUNES[stage.tune]);
     if (streak === 2) {
       showToast({ title: '2 mains vides d’affilée', text: message, tone: 'warn' });
       return wait(0.6);
@@ -149,6 +146,7 @@
     // Plus la série est longue, plus l'écran s'assombrit, plus il pleut, plus la scène dure.
     const misery = Math.min(1, (streak - 3) / 15);
     const hold = 1 + 1.4 * misery;
+    SAD_TUNES[tuneForStreak(streak)]();
     gloom(0.35 + 0.45 * misery, hold);
     if (stage.emojis) rainEmojis(stage.emojis, Math.round(10 + 25 * misery));
     showToast({ title: stage.title, text: `${name} : ${streak} mains vides d’affilée`, tone: streak >= 4 ? 'danger' : 'warn' });

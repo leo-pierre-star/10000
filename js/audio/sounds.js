@@ -63,16 +63,6 @@
     tone({ freq: freq * 4, duration: 0.12, volume: 0.05 });
   }
 
-  /* Main vide : plus la série est longue, plus la chute est grave, longue et chevrotante. */
-  function emptyHand(streak) {
-    const misery = Math.min(1, (streak - 1) / 12);
-    const pitch = 2 ** -misery; // jusqu'à une octave plus bas
-    const stretch = 1 + misery;
-    const common = { volume: 0.2, type: 'sawtooth', vibrato: { rate: 7, depth: 70 * misery } };
-    tone({ ...common, freq: 330 * pitch, toFreq: 140 * pitch, duration: 0.45 * stretch, lowpass: 900 });
-    tone({ ...common, freq: 247 * pitch, toFreq: 110 * pitch, at: 0.2 * stretch, duration: 0.5 * stretch, lowpass: 700 });
-  }
-
   /* Sirène : un adversaire est tout proche (level 2 ou 3). */
   function danger(level) {
     const beeps = level >= 3 ? 4 : 2;
@@ -105,5 +95,5 @@
     tone({ freq: last, toFreq: last * 0.7, at: 1.4, duration: 0.9, volume: 0.16, type: 'sawtooth', lowpass: 800 });
   }
 
-  App.sounds = { tap, click, pop, clear, whoosh, undo, error, countdown, points, emptyHand, danger, demotion, bust };
+  App.sounds = { tap, click, pop, clear, whoosh, undo, error, countdown, points, danger, demotion, bust };
 })();
