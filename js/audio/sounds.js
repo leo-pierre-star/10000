@@ -63,6 +63,13 @@
     tone({ freq: freq * 4, duration: 0.12, volume: 0.05 });
   }
 
+  /* Main vide : petite chute, la même à chaque fois. */
+  function emptyHand() {
+    const common = { volume: 0.2, type: 'sawtooth' };
+    tone({ ...common, freq: 330, toFreq: 140, duration: 0.45, lowpass: 900 });
+    tone({ ...common, freq: 247, toFreq: 110, at: 0.2, duration: 0.5, lowpass: 700 });
+  }
+
   /* Sirène : un adversaire est tout proche (level 2 ou 3). */
   function danger(level) {
     const beeps = level >= 3 ? 4 : 2;
@@ -95,5 +102,5 @@
     tone({ freq: last, toFreq: last * 0.7, at: 1.4, duration: 0.9, volume: 0.16, type: 'sawtooth', lowpass: 800 });
   }
 
-  App.sounds = { tap, click, pop, clear, whoosh, undo, error, countdown, points, danger, demotion, bust };
+  App.sounds = { tap, click, pop, clear, whoosh, undo, error, countdown, points, emptyHand, danger, demotion, bust };
 })();

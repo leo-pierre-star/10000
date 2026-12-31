@@ -124,7 +124,7 @@
     },
   ];
 
-  /* Musique à partir de `from` mains vides d'affilée ; les deux premières sont muettes. Voir audio/sad-tunes.js. */
+  /* Musique à partir de `from` mains vides d'affilée ; pas de musique pour les deux premières. Voir audio/sad-tunes.js. */
   const TUNES = [
     { from: 3, tune: 'trombone' },
     { from: 5, tune: 'tumblingClarinet' },
