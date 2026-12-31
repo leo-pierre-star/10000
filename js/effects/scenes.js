@@ -27,7 +27,7 @@
       play(card, title) {
         flash(COLORS.gold, 0.28, 0.5);
         burst(card, { count: 14 });
-        title({ hold: 0.5, maxWidth: 22, silent: true });
+        title({ hold: 0.5, maxWidth: 22 });
       },
     },
     2: {
@@ -125,15 +125,18 @@
 
   /* ---------- Mains vides ---------- */
 
-  /* Les deux premières mains vides sont muettes : la musique commence à la troisième. */
+  const TUNE_DELAY = 0.5; // la petite chute se fait entendre avant la musique
+
+  /* Chaque main vide a sa petite chute ; la musique s'ajoute à partir de la troisième d'affilée. */
   function emptyHandScene(streak, { name, card }) {
+    sounds.emptyHand();
     vibrate(streak >= 3 ? [60, 40, 60, 40, 120] : 40);
     floatLabel(card, streak >= 2 ? `Main vide ×${streak}` : 'Zilch !', COLORS.cream);
 
     const stage = stageForStreak(streak);
     if (!stage) {
       return Math.random() < 0.4
-        ? showBanner([pickRandom(EMPTY_HAND_WORDS)], { hold: 0.5, maxWidth: 22, silent: true })
+        ? showBanner([pickRandom(EMPTY_HAND_WORDS)], { hold: 0.5, maxWidth: 22 })
         : wait(0.5);
     }
 
@@ -146,7 +149,7 @@
     // Plus la série est longue, plus l'écran s'assombrit, plus il pleut, plus la scène dure.
     const misery = Math.min(1, (streak - 3) / 15);
     const hold = 1 + 1.4 * misery;
-    SAD_TUNES[tuneForStreak(streak)]();
+    later(TUNE_DELAY, SAD_TUNES[tuneForStreak(streak)]);
     gloom(0.35 + 0.45 * misery, hold);
     if (stage.emojis) rainEmojis(stage.emojis, Math.round(10 + 25 * misery));
     showToast({ title: stage.title, text: `${name} : ${streak} mains vides d’affilée`, tone: streak >= 4 ? 'danger' : 'warn' });
