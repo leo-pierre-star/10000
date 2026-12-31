@@ -13,8 +13,10 @@
 .brand { display: none; font-family: var(--font-display); font-weight: 900; font-size: 26px; letter-spacing: -0.04em; color: var(--sunflower-gold); text-shadow: 0 3px 0 var(--blue-4); }
 .brand em { font-style: normal; color: var(--vivid-tangerine); margin-left: 4px; }
 .topbar-actions { display: flex; gap: 8px; margin-left: auto; }
-@media (max-width: 399px) { .topbar-actions { width: 100%; justify-content: space-between; } #btn-undo span { display: none; } }
-@media (min-width: 560px) { .brand { display: block; } }
+@media (max-width: 399px) { .topbar-actions { width: 100%; justify-content: space-between; } }
+@media (max-width: 419px) { #btn-new span { display: none; } }
+@media (max-width: 479px) { #btn-undo span { display: none; } }
+@media (min-width: 640px) { .brand { display: block; } }
 
 .icon-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -31,6 +33,8 @@
 .icon-btn.alt { background: var(--flag-red); box-shadow: 0 4px 0 #8f1616; }
 .icon-btn.alt:active { box-shadow: 0 1px 0 #8f1616; }
 .icon-btn.alt span { max-width: 5.4em; text-align: left; }
+.icon-btn.scores { background: var(--sunflower-gold); color: var(--deep-space-blue); box-shadow: 0 4px 0 #a87a1c; }
+.icon-btn.scores:active { box-shadow: 0 1px 0 #a87a1c; }
 .icon-btn .i-off { display: none; }
 .icon-btn.muted .i-off { display: block; }
 .icon-btn.muted .i-on { display: none; }

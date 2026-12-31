@@ -94,6 +94,7 @@ Le son WebAudio est coupé si le commutateur « silencieux » de l'iPhone est ac
 - **Victoire** : il faut faire exactement 10 000 ; au-delà, le tour compte 0 (« Trop haut ! »). Le premier à 10 000 gagne et la partie s'arrête.
 - **Pas de 50** : une saisie libre qui n'est pas un multiple de 50 déclenche un avertissement, sans bloquer.
 - **Danger** : une carte s'illumine (jaune, orange, rouge) quand un adversaire est à moins de 1 000 points derrière elle ; un son d'alerte retentit quand l'écart devient serré.
+- **Scores en plein écran** : le bouton « Scores » affiche tous les joueurs sans défiler, du premier au dernier, en très gros pour être lus depuis toute la table. Toucher l'écran revient à la partie.
 - **Statistiques** : bouton en haut (et sur l'écran de victoire) avec les records (roi de la main vide, pire série de mains vides, meilleur tour, maître de la rétrogradation, le plus rétrogradé, dépassements, ouvertures ratées) et un tableau par joueur.
 - **Note de la partie** (sur 10, à la victoire) : rythme 25 % (peu de tours par joueur), gros scores 25 % (meilleur tour et moyenne), suspense 20 % (le 2ᵉ termine près de 10 000),
   rebondissements 15 % (rétrogradations), réussite collective 15 % (part de tours qui marquent des points : 15 % donne 0/10, 50 % donne 7/10, 65 % donne 10/10).

@@ -13,6 +13,7 @@
   const { addToHistory, removeFromHistory, saveGame } = App.storage;
   const { closeConfirmDialog, confirmDialog } = App.confirmDialog;
   const { animateCardsIn, createCards, getCardElement, resetCardPoses, rollScore, scrollToCard, syncCards, wiggleCard } = App.playerCards;
+  const { closeScoreboard, openScoreboard } = App.scoreboard;
   const { closeStatsPanel, openStatsPanel } = App.statsPanel;
   const { animateNewDangers, animateTurn, maybeShowRandomBanner } = App.turnAnimations;
   const { animateTurnEntryIn, initTurnEntry, resetTurnEntry, syncTurnEntry } = App.turnEntry;
@@ -185,6 +186,7 @@
     screen.hidden = true;
     keepScreenOn(false);
     hideWinScreen();
+    closeScoreboard();
     closeStatsPanel();
     closeConfirmDialog();
   }
@@ -198,6 +200,7 @@
     byId('btn-undo').addEventListener('click', undo);
     byId('btn-win-undo').addEventListener('click', undo);
     byId('btn-sound').addEventListener('click', toggleSound);
+    byId('btn-scores').addEventListener('click', () => openScoreboard(game));
     ['btn-stats', 'btn-win-stats', 'win-note'].forEach((id) => {
       byId(id).addEventListener('click', () => openStatsPanel(game));
     });
