@@ -12,6 +12,7 @@
   const { playCountdown } = App.countdown;
   const { hideSetupScreen, initSetupScreen, showSetupScreen } = App.setupScreen;
   const { initOffline } = App.offline;
+  const { initScoreboard } = App.scoreboard;
   const { initStatsPanel } = App.statsPanel;
   const { initTooltip } = App.tooltip;
   const { showRandomBanner } = App.turnAnimations;
@@ -49,6 +50,7 @@
   initTooltip();
   initStatsPanel(); // avant la confirmation : Échap doit d'abord fermer celle-ci, qui s'ouvre par-dessus
   initConfirmDialog();
+  initScoreboard();
   initSetupScreen({ onStart: (names) => startGame(createGame(names), hideSetupScreen) });
   initBoardScreen({
     onNewGame: backToSetup,
